@@ -1,5 +1,5 @@
 --[[
-    NOX HUB UI  -  thay the thu vien UI cu, giu nguyen API:
+    Bgd HUB UI  -  thay the thu vien UI cu, giu nguyen API:
     lib.CreateMain / Main.CreatePage / Page.CreateSection /
     Section.CreateToggle | CreateButton | CreateDropdown | CreateSlider |
     CreateBox | CreateLabel | CreateBind  +  lib.CreateNoti, lib.Options
@@ -185,7 +185,7 @@ function Lib.CreateNoti(o)
 	}, card)
 	corner(bar, 2)
 	text(card, {
-		Text = tostring(o.Title or "Nox Hub"),
+		Text = tostring(o.Title or "Bgd Hub"),
 		Font = Enum.Font.GothamBold,
 		TextSize = 13,
 		Position = UDim2.new(0, 24, 0, 9),
@@ -264,7 +264,7 @@ end
 function Lib.CreateMain(cfg)
 	cfg = cfg or {}
 	local Main = {}
-	local Title = tostring(cfg.Title or "Nox Hub")
+	local Title = tostring(cfg.Title or "Bgd Hub")
 	local Sub = tostring(cfg.Desc or "")
 	Sub = Sub:gsub("^%s*%-%s*", ""):gsub("%s*%(NoKey%)%s*$", "")
 
@@ -762,7 +762,7 @@ function Lib.CreateMain(cfg)
 	end)
 	btnClose.MouseButton1Click:Connect(function()
 		closeWin(true)
-		Lib.CreateNoti({ Title = "Nox Hub", Desc = "Menu da an. Nhan " .. toggleKey.Name .. " hoac bam vao vien N de mo lai.", ShowTime = 4 })
+		Lib.CreateNoti({ Title = "Bgd Hub", Desc = "Menu da an. Nhan " .. toggleKey.Name .. " hoac bam vao vien N de mo lai.", ShowTime = 4 })
 	end)
 	Orb.MouseButton1Click:Connect(openWin)
 	KeyChip.MouseButton1Click:Connect(function()
@@ -2049,7 +2049,7 @@ function Lib._section(page, scroll, name, order)
 		local isMenuToggle = tostring(o.Title or ""):lower():find("toggle gui") ~= nil
 		local waiting = false
 		if isMenuToggle then
-			-- NoxUI handles the menu toggle itself; this row just rebinds it
+			-- BgdUI handles the menu toggle itself; this row just rebinds it
 			Lib._setToggleKey(key)
 		end
 		b.MouseButton1Click:Connect(function()
@@ -2132,16 +2132,16 @@ function Lib._installDashboard(Main)
 	S1.CreateButton({ Title = "Copy key", Desc = "Copy your license key to clipboard" }, function()
 		if setclipboard and keyStr ~= "" then
 			setclipboard(keyStr)
-			Lib.CreateNoti({ Title = "Nox Hub", Desc = "Key copied", ShowTime = 3 })
+			Lib.CreateNoti({ Title = "Bgd Hub", Desc = "Key copied", ShowTime = 3 })
 		end
 	end)
 	S1.CreateButton({ Title = "Remove saved key", Desc = "Delete saved key file (will ask again next time)" }, function()
 		pcall(function()
-			if isfile and isfile("NoxHub/key.txt") then
-				delfile("NoxHub/key.txt")
+			if isfile and isfile("BgdHub/key.txt") then
+				delfile("BgdHub/key.txt")
 			end
 		end)
-		Lib.CreateNoti({ Title = "Nox Hub", Desc = "Saved key removed", ShowTime = 3 })
+		Lib.CreateNoti({ Title = "Bgd Hub", Desc = "Saved key removed", ShowTime = 3 })
 	end)
 
 	local S2 = page.CreateSection("Session")
@@ -2152,14 +2152,14 @@ function Lib._installDashboard(Main)
 	S2.CreateButton({ Title = "Copy HWID", Desc = "Send to admin to lock your key to this device" }, function()
 		if setclipboard and hw ~= "" then
 			setclipboard(hw)
-			Lib.CreateNoti({ Title = "Nox Hub", Desc = "HWID copied", ShowTime = 3 })
+			Lib.CreateNoti({ Title = "Bgd Hub", Desc = "HWID copied", ShowTime = 3 })
 		end
 	end)
 	if lic and lic.Discord and lic.Discord ~= "" then
 		S2.CreateButton({ Title = "Discord", Desc = "Copy community invite" }, function()
 			if setclipboard then
 				setclipboard(lic.Discord)
-				Lib.CreateNoti({ Title = "Nox Hub", Desc = "Invite copied", ShowTime = 3 })
+				Lib.CreateNoti({ Title = "Bgd Hub", Desc = "Invite copied", ShowTime = 3 })
 			end
 		end)
 	end
