@@ -12,195 +12,192 @@ end
 
 Settings = {}
 HttpService = game:GetService("HttpService")
-FolderName = "Banana Cat Hub"
+FolderName = "Bgd Hub"
 SaveFileNameGame = "-BloxFruitBNNC.json"
 SaveFileName = game.Players.LocalPlayer.Name .. SaveFileNameGame
 
 do
 	local tbl = {
-		["Start Farm"] = true,
-		["Farm Mastery"] = true,
-		["Farm Material"] = true,
-		["Auto Farm Material"] = true,
-		["Auto Farm Mastery"] = true,
-		["Auto Farm Mastery 600 Melees"] = true,
-		["Auto Farm Mastery 600 Sword In Inventory"] = true,
-		["Auto Farm Gun Mastery"] = true,
-		["Auto Farm Fruit Mastery"] = true,
-		["Auto Farm Sword Mastery"] = true,
-		["Auto Kill All Mob"] = true,
-		["Auto Kill Boss"] = true,
-		["Kill Boss"] = true,
-		["Kill Mob"] = true,
-		["Kill All Boss"] = true,
-		["Auto Attack All Mob and Boss"] = true,
-		["Auto Bartilo Quest"] = true,
-		["Auto Sea Event"] = true,
-		["Auto Sea Event With Friend"] = true,
-		["Auto Attack Leviathan"] = true,
-		["Auto Find Leviathan"] = true,
-		["Multi Find Leviathan"] = true,
-		["Auto Start Leviathan"] = true,
-		["Drive Boat To Hydra"] = true,
-		["Drive Boat To Tiki"] = true,
-		["Tween Boat To Frozen Dimension"] = true,
-		["Auto Tween To Event Fishing Spot"] = true,
-		["Auto Raid"] = true,
-		["Auto Multi Raid"] = true,
-		["Auto Pirate Raid"] = true,
-		["Auto Factory"] = true,
-		["Auto Attack Dungeon"] = true,
-		["Auto Join Dungeon"] = true,
-		["Attack Rip Indra"] = true,
-		["Auto Summon Rip Indra"] = true,
-		["Attack Soul Reaper"] = true,
-		["Summon Soul Reaper"] = true,
-		["Attack Dough King"] = true,
-		["Summon Dough King"] = true,
-		["Attack Darkbeard"] = true,
-		["Summon Darkbeard"] = true,
-		["Auto Buy Chip and Attack Law"] = true,
-		["Auto Rip Commander"] = true,
-		["Auto Celestial Soldier"] = true,
-		["Auto Elite Hunter"] = true,
-		["Hop Server Elite Hunter"] = true,
-		["Auto Chest"] = true,
-		["Auto Chest Hop"] = true,
-		["Auto Open Chest"] = true,
-		["Auto Fishing"] = true,
-		["Teleport To Fruit"] = true,
-		["Teleport To Fruit [ Hop Server ]"] = true,
-		["Teleport Mirage"] = true,
-		["Teleport To Island"] = true,
-		["Teleport To Npc"] = true,
-		["Teleport Prehistoric Island"] = true,
-		["Teleport Player"] = true,
-		["Teleport Frozen Dimension"] = true,
-		["Teleport To Kitsune Island"] = true,
-		["Auto World"] = true,
-		["Auto New World"] = true,
-		["Auto Third World"] = true,
-		["Auto CDK"] = true,
-		["Auto Trial"] = true,
-		["Auto Trial Draco"] = true,
-		["Fully Trial Draco"] = true,
-		["Auto Saber"] = true,
-		["Auto Pole"] = true,
-		["Auto Yama"] = true,
-		["Auto Tushita"] = true,
-		["Auto Rainbow Haki"] = true,
-		["Auto Get Rainbow Haki"] = true,
-		["Auto UP Observation V2"] = true,
-		["Auto Observation V2"] = true,
-		["Auto Get Ghoul"] = true,
-		["Auto Get Cyborg"] = true,
-		["Auto Get Fully Cyborg"] = true,
-		["Auto Pull Lever"] = true,
-		["Auto Soul Guitar"] = true,
-		["Auto TTK"] = true,
-		["Auto Yoru Mini"] = true,
-		["Auto Yoru Mini (Hop Server)"] = true,
-		["Auto Finish Train Quest"] = true,
-		["Auto Finish Train Draco Quest"] = true,
-		["Auto Upgrade Race V2-V3"] = true,
-		["Auto Upgrade Race V2-V3 Draco"] = true,
-		["Auto Spawn Kitsune Island"] = true,
-		["Auto Touch Pad Haki"] = true,
-		["Auto Event Halloween"] = true,
-		["Auto Present Event"] = true,
-		["Auto Find Mirage"] = true,
-		["Auto Find Prehistoric Island"] = true,
-		["Auto Event Prehistoric Island"] = true,
-		["Fully Event Prehistoric Island"] = true,
-		["Collect Chest When Server Spawn God's Chalice or Fist of Darkness"] = true,
-		["Auto Collect Bone"] = true,
-		["Auto Collect Soul Ember"] = true,
-		["Auto Collect Berry"] = true,
-		["Auto Collect Egg"] = true,
-		["Auto Collect Egg Easter"] = true,
-		["Auto Slap Battle"] = true,
+		["Bắt Đầu Farm"] = true,
+		["Farm Thành Thạo"] = true,
+		["Farm Nguyên Liệu"] = true,
+		["Tự Động Farm Nguyên Liệu"] = true,
+		["Tự Động Farm Thành Thạo"] = true,
+		["Tự Động Farm Thành Thạo 600 Cận Chiến"] = true,
+		["Tự Động Farm Thành Thạo 600 Kiếm Trong Túi"] = true,
+		["Tự Động Farm Thành Thạo Súng"] = true,
+		["Tự Động Farm Thành Thạo Trái Ác Quỷ"] = true,
+		["Tự Động Farm Thành Thạo Kiếm"] = true,
+		["Tự Động Giết Tất Cả Quái"] = true,
+		["Tự Động Giết Boss"] = true,
+		["Giết Boss"] = true,
+		["Giết Quái"] = true,
+		["Giết Tất Cả Boss"] = true,
+		["Tự Động Tấn Công Tất Cả Quái và Boss"] = true,
+		["Tự Động Nhiệm Vụ Bartilo"] = true,
+		["Tự Động Sự Kiện Biển"] = true,
+		["Tự Động Sự Kiện Biển Với Bạn"] = true,
+		["Tự Động Tấn Công Leviathan"] = true,
+		["Tự Động Tìm Leviathan"] = true,
+		["Tìm Nhiều Leviathan"] = true,
+		["Tự Động Bắt Đầu Leviathan"] = true,
+		["Lái Thuyền Đến Hydra"] = true,
+		["Lái Thuyền Đến Tiki"] = true,
+		["Dịch Chuyển Thuyền Đến Không Gian Đóng Băng"] = true,
+		["Tự Động Dịch Chuyển Đến Điểm Câu Cá Sự Kiện"] = true,
+		["Tự Động Raid"] = true,
+		["Tự Động Multi Raid"] = true,
+		["Tự Động Pirate Raid"] = true,
+		["Tự Động Nhà Máy"] = true,
+		["Tự Động Tấn Công Dungeon"] = true,
+		["Tự Động Vào Dungeon"] = true,
+		["Tấn Công Rip Indra"] = true,
+		["Tự Động Triệu Hồi Rip Indra"] = true,
+		["Tấn Công Soul Reaper"] = true,
+		["Triệu Hồi Soul Reaper"] = true,
+		["Tấn Công Dough King"] = true,
+		["Triệu Hồi Dough King"] = true,
+		["Tấn Công Darkbeard"] = true,
+		["Triệu Hồi Darkbeard"] = true,
+		["Tự Động Mua Chip và Tấn Công Law"] = true,
+		["Tự Động Rip Commander"] = true,
+		["Tự Động Celestial Soldier"] = true,
+		["Tự Động Elite Hunter"] = true,
+		["Đổi Server Elite Hunter"] = true,
+		["Tự Động Rương"] = true,
+		["Tự Động Đổi Server Rương"] = true,
+		["Tự Động Mở Rương"] = true,
+		["Tự Động Câu Cá"] = true,
+		["Dịch Chuyển Đến Trái"] = true,
+		["Dịch Chuyển Đến Trái [ Đổi Server ]"] = true,
+		["Dịch Chuyển Mirage"] = true,
+		["Dịch Chuyển Đến Đảo"] = true,
+		["Dịch Chuyển Đến NPC"] = true,
+		["Dịch Chuyển Đảo Tiền Sử"] = true,
+		["Dịch Chuyển Người Chơi"] = true,
+		["Dịch Chuyển Không Gian Đóng Băng"] = true,
+		["Dịch Chuyển Đến Đảo Kitsune"] = true,
+		["Tự Động Thế Giới"] = true,
+		["Tự Động Tân Thế Giới"] = true,
+		["Tự Động Đệ Tam Thế Giới"] = true,
+		["Tự Động CDK"] = true,
+		["Tự Động Thử Thách"] = true,
+		["Tự Động Thử Thách Draco"] = true,
+		["Hoàn Thành Thử Thách Draco"] = true,
+		["Tự Động Saber"] = true,
+		["Tự Động Pole"] = true,
+		["Tự Động Yama"] = true,
+		["Tự Động Tushita"] = true,
+		["Tự Động Rainbow Haki"] = true,
+		["Tự Động Lấy Rainbow Haki"] = true,
+		["Tự Động Nâng Observation V2"] = true,
+		["Tự Động Observation V2"] = true,
+		["Tự Động Lấy Ghoul"] = true,
+		["Tự Động Lấy Cyborg"] = true,
+		["Tự Động Hoàn Thành Cyborg"] = true,
+		["Tự Động Kéo Cần Gạt"] = true,
+		["Tự Động Soul Guitar"] = true,
+		["Tự Động TTK"] = true,
+		["Tự Động Yoru Mini"] = true,
+		["Tự Động Yoru Mini (Đổi Server)"] = true,
+		["Tự Động Hoàn Thành Nhiệm Vụ Tàu"] = true,
+		["Tự Động Hoàn Thành Nhiệm Vụ Tàu Draco"] = true,
+		["Tự Động Nâng Cấp Chủng Tộc V2-V3"] = true,
+		["Tự Động Nâng Cấp Chủng Tộc V2-V3 Draco"] = true,
+		["Tự Động Xuất Hiện Đảo Kitsune"] = true,
+		["Tự Động Chạm Pad Haki"] = true,
+		["Tự Động Sự Kiện Halloween"] = true,
+		["Tự Động Sự Kiện Quà Tặng"] = true,
+		["Tự Động Tìm Mirage"] = true,
+		["Tự Động Tìm Đảo Tiền Sử"] = true,
+		["Tự Động Sự Kiện Đảo Tiền Sử"] = true,
+		["Hoàn Thành Sự Kiện Đảo Tiền Sử"] = true,
+		["Thu Thập Rương Khi Server Xuất Hiện God's Chalice hoặc Fist of Darkness"] = true,
+		["Tự Động Thu Thập Xương"] = true,
+		["Tự Động Thu Thập Soul Ember"] = true,
+		["Tự Động Thu Thập Quả Mọng"] = true,
+		["Tự Động Thu Thập Trứng"] = true,
+		["Tự Động Thu Thập Trứng Easter"] = true,
+		["Tự Động Slap Battle"] = true,
 		["Farm Observation"] = true,
-		["Farm Observation [ Hop Server ]"] = true,
-		["Auto Crafting Volcanic Magnet"] = true,
+		["Farm Observation [ Đổi Server ]"] = true,
+		["Tự Động Chế Tạo Volcanic Magnet"] = true,
 	}
 
 	local tbl2 = {
-		["Ignore Attack Katakuri"] = true,
-		["Hop Find Katakuri"] = true,
-		["Auto Quest [Katakuri/Bone/Tyrant]"] = true,
-		["Auto Click"] = true,
-		["Auto Click Fast"] = true,
-		["Bring Mob"] = true,
-		["Fast Attack"] = true,
-		["Use skill fast dont hold"] = true,
-		["Use M1 Fruit"] = true,
-		["Auto Turn On Buso"] = true,
-		["Auto Turn On Ken"] = true,
-		["Auto Dodge Skill Mobs"] = true,
-		["Auto Rejoin Disconnect"] = true,
-		["Auto rejoin Disconnect"] = true,
-		["Anti Report"] = true,
-		["Auto Rejoin If Kick"] = true,
-		["Auto Rejoin Kick"] = true,
-		["Safe Mode"] = true,
-		["Auto Teleport Bypass"] = true,
-		["Hold Skill"] = true,
-		["Auto Mastery Fruit If Max Level"] = true,
-		["Farm Mastery [Gun/Fruit] Near Mob"] = true,
-		["Fast Attack Material"] = true,
-		["Auto Attack Bone"] = true,
-		["Hop Server Katakuri [Mirror Fractal]"] = true,
-		["Auto Turn On V3"] = true,
-		["Auto Turn On V4"] = true,
-		["Hop Server Rip Indra [Valkyrie Helm]"] = true,
-		["Auto Attack Frozen Dimension"] = true,
-		["Dodge Mobs Sea"] = true,
-		["Auto Equip Weapon Sea Event"] = true,
-		["Auto Turn On Ken Sea Event"] = true,
-		["Auto Turn On Buso Sea Event"] = true,
-		["Auto Use Skill V4 Sea Event"] = true,
-		["Auto Use Skill Race V3 Sea Event"] = true,
-		["Auto Dodge Skill Sea Event"] = true,
-		["Auto Rejoin If Admin Join"] = true,
-		["Ignore Leviathan"] = true,
-		["Ignore Shark"] = true,
-		["Ignore Terror Shark"] = true,
-		["Ignore Piranha"] = true,
-		["Ignore Fish Crew Member"] = true,
-		["Ignore Ghost Ship"] = true,
-		["Ignore Sea Beast"] = true,
-		["Ignore Ship"] = true,
-		["Auto Hop Server [Low Player]"] = true,
-		["White Screen"] = true,
-		["Black Screen"] = true,
-		["Boost Fps"] = true,
-		["Show Health Mob"] = true,
-		["Show Distance Mob"] = true,
-		["Show Distance Player"] = true,
-		["Show Health Player"] = true,
-		["Webhook Setting"] = true,
-		["Notify Player Join"] = true,
-		["Notify Player Left"] = true,
-		["Auto Send Message In Server"] = true,
-		["Auto Chat When Admin Join"] = true,
-		["Show Canvas"] = true,
-		["Show Target Name"] = true,
-		["Show Weapon Target"] = true,
-		["Show Distance Target"] = true,
-		["Show Target Health"] = true,
-		["Show Target Box"] = true,
-		["Show Target Tracer"] = true,
-		["Lock Camera"] = true,
-		["Show Aim Point"] = true,
-		["Look At Target"] = true,
-		["Auto Turn On Ken PVP"] = true,
-		["Auto Turn On Buso PVP"] = true,
-		["Auto Turn On V3 PVP"] = true,
-		["Auto Turn On V4 PVP"] = true,
-		["Auto Translate"] = true,
-		["Auto Stats"] = true,
-		["Ignore Defense"] = true,
-		["Anti AFK"] = true,
+		["Bỏ Qua Tấn Công Katakuri"] = true,
+		["Đổi Server Tìm Katakuri"] = true,
+		["Tự Động Nhiệm Vụ [Katakuri/Xương/Tyrant]"] = true,
+		["Tự Động Click"] = true,
+		["Tự Động Click Nhanh"] = true,
+		["Kéo Quái"] = true,
+		["Tấn Công Nhanh"] = true,
+		["Dùng Skill Nhanh Không Giữ"] = true,
+		["Dùng M1 Trái"] = true,
+		["Tự Động Bật Buso"] = true,
+		["Tự Động Bật Ken"] = true,
+		["Tự Động Né Skill Quái"] = true,
+		["Tự Động Vào Lại Khi Mất Kết Nối"] = true,
+		["Tự Động Vào Lại Khi Bị Kick"] = true,
+		["Chế Độ An Toàn"] = true,
+		["Tự Động Dịch Chuyển Bypass"] = true,
+		["Giữ Skill"] = true,
+		["Tự Động Thành Thạo Trái Nếu Max Level"] = true,
+		["Farm Thành Thạo [Súng/Trái] Gần Quái"] = true,
+		["Tấn Công Nguyên Liệu Nhanh"] = true,
+		["Tự Động Tấn Công Xương"] = true,
+		["Đổi Server Katakuri [Mirror Fractal]"] = true,
+		["Tự Động Bật V3"] = true,
+		["Tự Động Bật V4"] = true,
+		["Đổi Server Rip Indra [Valkyrie Helm]"] = true,
+		["Tự Động Tấn Công Không Gian Đóng Băng"] = true,
+		["Né Quái Biển"] = true,
+		["Tự Động Trang Bị Vũ Khí Sự Kiện Biển"] = true,
+		["Tự Động Bật Ken Sự Kiện Biển"] = true,
+		["Tự Động Bật Buso Sự Kiện Biển"] = true,
+		["Tự Động Dùng Skill V4 Sự Kiện Biển"] = true,
+		["Tự Động Dùng Skill Chủng Tộc V3 Sự Kiện Biển"] = true,
+		["Tự Động Né Skill Sự Kiện Biển"] = true,
+		["Tự Động Vào Lại Nếu Admin Vào"] = true,
+		["Bỏ Qua Leviathan"] = true,
+		["Bỏ Qua Cá Mập"] = true,
+		["Bỏ Qua Cá Mập Khổng Lồ"] = true,
+		["Bỏ Qua Cá Piranha"] = true,
+		["Bỏ Qua Thành Viên Thủy Thủ Đoàn"] = true,
+		["Bỏ Qua Tàu Ma"] = true,
+		["Bỏ Qua Quái Biển"] = true,
+		["Bỏ Qua Tàu"] = true,
+		["Tự Động Đổi Server [Ít Người]"] = true,
+		["Màn Hình Trắng"] = true,
+		["Màn Hình Đen"] = true,
+		["Tăng FPS"] = true,
+		["Hiển Thị Máu Quái"] = true,
+		["Hiển Thị Khoảng Cách Quái"] = true,
+		["Hiển Thị Khoảng Cách Người Chơi"] = true,
+		["Hiển Thị Máu Người Chơi"] = true,
+		["Cài Đặt Webhook"] = true,
+		["Thông Báo Người Chơi Vào"] = true,
+		["Thông Báo Người Chơi Rời"] = true,
+		["Tự Động Gửi Tin Nhắn Trong Server"] = true,
+		["Tự Động Chat Khi Admin Vào"] = true,
+		["Hiển Thị Canvas"] = true,
+		["Hiển Thị Tên Mục Tiêu"] = true,
+		["Hiển Thị Vũ Khí Mục Tiêu"] = true,
+		["Hiển Thị Khoảng Cách Mục Tiêu"] = true,
+		["Hiển Thị Máu Mục Tiêu"] = true,
+		["Hiển Thị Box Mục Tiêu"] = true,
+		["Hiển Thị Tracer Mục Tiêu"] = true,
+		["Khóa Camera"] = true,
+		["Hiển Thị Điểm Ngắm"] = true,
+		["Nhìn Vào Mục Tiêu"] = true,
+		["Tự Động Bật Ken PVP"] = true,
+		["Tự Động Bật Buso PVP"] = true,
+		["Tự Động Bật V3 PVP"] = true,
+		["Tự Động Bật V4 PVP"] = true,
+		["Tự Động Dịch"] = true,
+		["Tự Động Stats"] = true,
+		["Bỏ Qua Phòng Thủ"] = true,
+		["Chống AFK"] = true,
 		Noclip = true,
 	}
 
@@ -2222,7 +2219,7 @@ do
 	local str = ""
 
 	SectionServer.CreateBox({
-		Title = "Input JobId Normal And JobId BananaCat",
+		Title = "Input JobId Normal And JobId BgdCat",
 		Placeholder = "Type here",
 		Number = false,
 		Default = nil,
@@ -2944,27 +2941,27 @@ return ebgzqifrwa, lebidlyjyf
 	local tbl5 = {}
 
 	if not pcall(function()
-		readfile("Banana Cat Hub/Jobid.json")
+		readfile("Bgd Hub/Jobid.json")
 	end) then
-		writefile("Banana Cat Hub/Jobid.json", game:GetService("HttpService"):JSONEncode(tbl5))
+		writefile("Bgd Hub/Jobid.json", game:GetService("HttpService"):JSONEncode(tbl5))
 	end
 
 	if not pcall(function()
-		readfile("Banana Cat Hub/NotSameServers.json")
+		readfile("Bgd Hub/NotSameServers.json")
 	end) then
-		writefile("Banana Cat Hub/NotSameServers.json", game:GetService("HttpService"):JSONEncode(tbl5))
+		writefile("Bgd Hub/NotSameServers.json", game:GetService("HttpService"):JSONEncode(tbl5))
 	end
 
 	CheckJobIdServer = function()
 		local tbl6 = {}
 
 		pcall(function()
-			if not isfolder("Banana Cat Hub") then
-				makefolder("Banana Cat Hub")
+			if not isfolder("Bgd Hub") then
+				makefolder("Bgd Hub")
 			end
 
-			if isfile("Banana Cat Hub/Jobid.json") then
-				local json = readfile("Banana Cat Hub/Jobid.json")
+			if isfile("Bgd Hub/Jobid.json") then
+				local json = readfile("Bgd Hub/Jobid.json")
 				local data = game:GetService("HttpService"):JSONDecode(json)
 
 				if data and type(data) == "table" then
@@ -2982,7 +2979,7 @@ return ebgzqifrwa, lebidlyjyf
 		local timeHopServer = arg or Settings["Time Hop Server"] or 5
 
 		pcall(function()
-			v_2(game:GetService("ReplicatedStorage").Notification).new("<Color=Red>Banana Cat Hub : Wait " .. timeHopServer .. "s [Hop Server]<Color=/>"):Display()
+			v_2(game:GetService("ReplicatedStorage").Notification).new("<Color=Red>Bgd Hub : Wait " .. timeHopServer .. "s [Hop Server]<Color=/>"):Display()
 		end)
 
 		local function fn()
@@ -3007,7 +3004,7 @@ return ebgzqifrwa, lebidlyjyf
 									end
 
 									tbl6[k] = true
-									writefile("Banana Cat Hub/Jobid.json", game:GetService("HttpService"):JSONEncode(tbl6))
+									writefile("Bgd Hub Hub/Jobid.json", game:GetService("HttpService"):JSONEncode(tbl6))
 								end)
 
 								if getgenv().limit_type then
@@ -3047,7 +3044,7 @@ return ebgzqifrwa, lebidlyjyf
 
 		while wait(timeHopServer) do
 			pcall(function()
-				v_2(game:GetService("ReplicatedStorage").Notification).new("<Color=Red>Banana Cat Hub : Hop Server<Color=/>"):Display()
+				v_2(game:GetService("ReplicatedStorage").Notification).new("<Color=Red>Bgd Hub : Hop Server<Color=/>"):Display()
 			end)
 
 			fn()
@@ -3059,17 +3056,17 @@ return ebgzqifrwa, lebidlyjyf
 	end)
 
 	HopLessAll = function()
-		v_2(game:GetService("ReplicatedStorage").Notification).new("<Color=Red>Banana Hub : Hop Server<Color=/>"):Display()
+		v_2(game:GetService("ReplicatedStorage").Notification).new("<Color=Red>Bgd Hub: Hop Server<Color=/>"):Display()
 		local placeId = game.PlaceId
 		local tbl6 = {}
 		local str2 = ""
 		local hour = os.date("!*t").hour
 
 		if not pcall(function()
-			tbl6 = game:GetService("HttpService"):JSONDecode(readfile("Banana Cat Hub/NotSameServers.json"))
+			tbl6 = game:GetService("HttpService"):JSONDecode(readfile("Bgd Hub/NotSameServers.json"))
 		end) then
 			table.insert(tbl6, hour)
-			writefile("Banana Cat Hub/NotSameServers.json", game:GetService("HttpService"):JSONEncode(tbl6))
+			writefile("Bgd Hub/NotSameServers.json", game:GetService("HttpService"):JSONEncode(tbl6))
 		end
 
 		HopServerLess = function()
@@ -3100,7 +3097,7 @@ return ebgzqifrwa, lebidlyjyf
 							end
 						elseif tonumber(hour) ~= tonumber(v_6) then
 							pcall(function()
-								delfile("Banana Cat Hub/NotSameServers.json")
+								delfile("Bgd Hub/NotSameServers.json")
 								tbl6 = {}
 								table.insert(tbl6, hour)
 							end)
@@ -3114,7 +3111,7 @@ return ebgzqifrwa, lebidlyjyf
 						wait()
 
 						pcall(function()
-							writefile("Banana Cat Hub/NotSameServers.json", game:GetService("HttpService"):JSONEncode(tbl6))
+							writefile("Bgd Hub/NotSameServers.json", game:GetService("HttpService"):JSONEncode(tbl6))
 							wait()
 							game:GetService("ReplicatedStorage").__ServerBrowser:InvokeServer("teleport", str3)
 
@@ -25807,11 +25804,11 @@ end)
 
 do
 	local tbl8 = {
-		Username = "Binini Hub",
-		AvatarURL = "https://images-ext-1.discordapp.net/external/9LSZu__Uvs7I0N8MWag-JmwF2iT-pHCHSe2UdixGEXQ/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/1262364141968949308/a_0c5fb64e2cbb35d029d73b44576c6a60.gif",
-		BannerURL = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg",
-		Title = "Banana Hub Notification",
-		FooterText = "Binini Hub",
+		Username = "Bgd Hub",
+		AvatarURL = "https://raw.githubusercontent.com/bogiadatindo-dot/web/refs/heads/main/OIP.png",
+		BannerURL = "https://raw.githubusercontent.com/bogiadatindo-dot/web/refs/heads/main/OIP.png",
+		Title = "Bgd Hub Notification",
+		FooterText = "Bgd Hub",
 		Color = 16776960,
 	}
 
@@ -25960,11 +25957,11 @@ WebhookDestroyIdk = getgenv().WebhookDestroyIdk
 Webhookprofile = function()
 	local tbl8 = {
 		Color = 16776960,
-		BannerURL = "https://cdn.discordapp.com/attachments/1017024488665264218/1262729537578471504/banner_server.jpg",
-		AvatarURL = "https://images-ext-1.discordapp.net/external/9LSZu__Uvs7I0N8MWag-JmwF2iT-pHCHSe2UdixGEXQ/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/1262364141968949308/a_0c5fb64e2cbb35d029d73b44576c6a60.gif",
-		Username = "Binini Hub",
-		Title = "<:bananacon:1261744974534541352> Banana Hub Notification <:bananacon:1261744974534541352>",
-		FooterText = "Binini Hub",
+		BannerURL = "https://raw.githubusercontent.com/bogiadatindo-dot/web/refs/heads/main/OIP.png",
+		AvatarURL = "https://raw.githubusercontent.com/bogiadatindo-dot/web/refs/heads/main/OIP.png",
+		Username = "Bgd Hub",
+		Title = "Bgd Hub Notification",
+		FooterText = "Bgd Hub",
 		FruitMinValue = 1000000,
 		ItemMinRarity = 3,
 		MaxFieldLen = 1024,
@@ -26722,7 +26719,7 @@ if not getgenv().BananaCatMainLoop then
 			lastHopTick = tick()
 
 			pcall(function()
-				writefile("Banana Cat Hub/Jobid.json", HttpService:JSONEncode({}))
+				writefile("Bgd Hub/Jobid.json", HttpService:JSONEncode({}))
 			end)
 		end
 
