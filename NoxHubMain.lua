@@ -1,3 +1,4 @@
+-- [NOX] key gate: bat buoc dang nhap key qua NoxLoader
 if not (getgenv().NoxLicense and getgenv().NoxLicense.Valid) then
 	local cfg = getgenv().NoxCfg
 	local url = cfg and cfg.LoaderURL or "https://raw.githubusercontent.com/bogiadatindo-dot/test1/refs/heads/main/NoxLoader.lua"
@@ -11,192 +12,195 @@ end
 
 Settings = {}
 HttpService = game:GetService("HttpService")
-FolderName = "BgdHub"
-SaveFileNameGame = "-BloxFruitBgdHub.json"
+FolderName = "Banana Cat Hub"
+SaveFileNameGame = "-BloxFruitBNNC.json"
 SaveFileName = game.Players.LocalPlayer.Name .. SaveFileNameGame
 
 do
 	local tbl = {
-		["Bắt Đầu Farm"] = true,
-		["Farm Thành Thạo"] = true,
-		["Farm Nguyên Liệu"] = true,
-		["Tự Động Farm Nguyên Liệu"] = true,
-		["Tự Động Farm Thành Thạo"] = true,
-		["Tự Động Farm Thành Thạo 600 Cận Chiến"] = true,
-		["Tự Động Farm Thành Thạo 600 Kiếm Trong Túi"] = true,
-		["Tự Động Farm Thành Thạo Súng"] = true,
-		["Tự Động Farm Thành Thạo Trái Ác Quỷ"] = true,
-		["Tự Động Farm Thành Thạo Kiếm"] = true,
-		["Tự Động Giết Tất Cả Quái"] = true,
-		["Tự Động Giết Boss"] = true,
-		["Giết Boss"] = true,
-		["Giết Quái"] = true,
-		["Giết Tất Cả Boss"] = true,
-		["Tự Động Tấn Công Tất Cả Quái và Boss"] = true,
-		["Tự Động Nhiệm Vụ Bartilo"] = true,
-		["Tự Động Sự Kiện Biển"] = true,
-		["Tự Động Sự Kiện Biển Với Bạn"] = true,
-		["Tự Động Tấn Công Leviathan"] = true,
-		["Tự Động Tìm Leviathan"] = true,
-		["Tìm Nhiều Leviathan"] = true,
-		["Tự Động Bắt Đầu Leviathan"] = true,
-		["Lái Thuyền Đến Hydra"] = true,
-		["Lái Thuyền Đến Tiki"] = true,
-		["Dịch Chuyển Thuyền Đến Không Gian Đóng Băng"] = true,
-		["Tự Động Dịch Chuyển Đến Điểm Câu Cá Sự Kiện"] = true,
-		["Tự Động Raid"] = true,
-		["Tự Động Multi Raid"] = true,
-		["Tự Động Pirate Raid"] = true,
-		["Tự Động Nhà Máy"] = true,
-		["Tự Động Tấn Công Dungeon"] = true,
-		["Tự Động Vào Dungeon"] = true,
-		["Tấn Công Rip Indra"] = true,
-		["Tự Động Triệu Hồi Rip Indra"] = true,
-		["Tấn Công Soul Reaper"] = true,
-		["Triệu Hồi Soul Reaper"] = true,
-		["Tấn Công Dough King"] = true,
-		["Triệu Hồi Dough King"] = true,
-		["Tấn Công Darkbeard"] = true,
-		["Triệu Hồi Darkbeard"] = true,
-		["Tự Động Mua Chip và Tấn Công Law"] = true,
-		["Tự Động Rip Commander"] = true,
-		["Tự Động Celestial Soldier"] = true,
-		["Tự Động Elite Hunter"] = true,
-		["Đổi Server Elite Hunter"] = true,
-		["Tự Động Rương"] = true,
-		["Tự Động Đổi Server Rương"] = true,
-		["Tự Động Mở Rương"] = true,
-		["Tự Động Câu Cá"] = true,
-		["Dịch Chuyển Đến Trái"] = true,
-		["Dịch Chuyển Đến Trái [ Đổi Server ]"] = true,
-		["Dịch Chuyển Mirage"] = true,
-		["Dịch Chuyển Đến Đảo"] = true,
-		["Dịch Chuyển Đến NPC"] = true,
-		["Dịch Chuyển Đảo Tiền Sử"] = true,
-		["Dịch Chuyển Người Chơi"] = true,
-		["Dịch Chuyển Không Gian Đóng Băng"] = true,
-		["Dịch Chuyển Đến Đảo Kitsune"] = true,
-		["Tự Động Thế Giới"] = true,
-		["Tự Động Tân Thế Giới"] = true,
-		["Tự Động Đệ Tam Thế Giới"] = true,
-		["Tự Động CDK"] = true,
-		["Tự Động Thử Thách"] = true,
-		["Tự Động Thử Thách Draco"] = true,
-		["Hoàn Thành Thử Thách Draco"] = true,
-		["Tự Động Saber"] = true,
-		["Tự Động Pole"] = true,
-		["Tự Động Yama"] = true,
-		["Tự Động Tushita"] = true,
-		["Tự Động Rainbow Haki"] = true,
-		["Tự Động Lấy Rainbow Haki"] = true,
-		["Tự Động Nâng Observation V2"] = true,
-		["Tự Động Observation V2"] = true,
-		["Tự Động Lấy Ghoul"] = true,
-		["Tự Động Lấy Cyborg"] = true,
-		["Tự Động Hoàn Thành Cyborg"] = true,
-		["Tự Động Kéo Cần Gạt"] = true,
-		["Tự Động Soul Guitar"] = true,
-		["Tự Động TTK"] = true,
-		["Tự Động Yoru Mini"] = true,
-		["Tự Động Yoru Mini (Đổi Server)"] = true,
-		["Tự Động Hoàn Thành Nhiệm Vụ Tàu"] = true,
-		["Tự Động Hoàn Thành Nhiệm Vụ Tàu Draco"] = true,
-		["Tự Động Nâng Cấp Chủng Tộc V2-V3"] = true,
-		["Tự Động Nâng Cấp Chủng Tộc V2-V3 Draco"] = true,
-		["Tự Động Xuất Hiện Đảo Kitsune"] = true,
-		["Tự Động Chạm Pad Haki"] = true,
-		["Tự Động Sự Kiện Halloween"] = true,
-		["Tự Động Sự Kiện Quà Tặng"] = true,
-		["Tự Động Tìm Mirage"] = true,
-		["Tự Động Tìm Đảo Tiền Sử"] = true,
-		["Tự Động Sự Kiện Đảo Tiền Sử"] = true,
-		["Hoàn Thành Sự Kiện Đảo Tiền Sử"] = true,
-		["Thu Thập Rương Khi Server Xuất Hiện God's Chalice hoặc Fist of Darkness"] = true,
-		["Tự Động Thu Thập Xương"] = true,
-		["Tự Động Thu Thập Soul Ember"] = true,
-		["Tự Động Thu Thập Quả Mọng"] = true,
-		["Tự Động Thu Thập Trứng"] = true,
-		["Tự Động Thu Thập Trứng Easter"] = true,
-		["Tự Động Slap Battle"] = true,
+		["Start Farm"] = true,
+		["Farm Mastery"] = true,
+		["Farm Material"] = true,
+		["Auto Farm Material"] = true,
+		["Auto Farm Mastery"] = true,
+		["Auto Farm Mastery 600 Melees"] = true,
+		["Auto Farm Mastery 600 Sword In Inventory"] = true,
+		["Auto Farm Gun Mastery"] = true,
+		["Auto Farm Fruit Mastery"] = true,
+		["Auto Farm Sword Mastery"] = true,
+		["Auto Kill All Mob"] = true,
+		["Auto Kill Boss"] = true,
+		["Kill Boss"] = true,
+		["Kill Mob"] = true,
+		["Kill All Boss"] = true,
+		["Auto Attack All Mob and Boss"] = true,
+		["Auto Bartilo Quest"] = true,
+		["Auto Sea Event"] = true,
+		["Auto Sea Event With Friend"] = true,
+		["Auto Attack Leviathan"] = true,
+		["Auto Find Leviathan"] = true,
+		["Multi Find Leviathan"] = true,
+		["Auto Start Leviathan"] = true,
+		["Drive Boat To Hydra"] = true,
+		["Drive Boat To Tiki"] = true,
+		["Tween Boat To Frozen Dimension"] = true,
+		["Auto Tween To Event Fishing Spot"] = true,
+		["Auto Raid"] = true,
+		["Auto Multi Raid"] = true,
+		["Auto Pirate Raid"] = true,
+		["Auto Factory"] = true,
+		["Auto Attack Dungeon"] = true,
+		["Auto Join Dungeon"] = true,
+		["Attack Rip Indra"] = true,
+		["Auto Summon Rip Indra"] = true,
+		["Attack Soul Reaper"] = true,
+		["Summon Soul Reaper"] = true,
+		["Attack Dough King"] = true,
+		["Summon Dough King"] = true,
+		["Attack Darkbeard"] = true,
+		["Summon Darkbeard"] = true,
+		["Auto Buy Chip and Attack Law"] = true,
+		["Auto Rip Commander"] = true,
+		["Auto Celestial Soldier"] = true,
+		["Auto Elite Hunter"] = true,
+		["Hop Server Elite Hunter"] = true,
+		["Auto Chest"] = true,
+		["Auto Chest Hop"] = true,
+		["Auto Open Chest"] = true,
+		["Auto Fishing"] = true,
+		["Teleport To Fruit"] = true,
+		["Teleport To Fruit [ Hop Server ]"] = true,
+		["Teleport Mirage"] = true,
+		["Teleport To Island"] = true,
+		["Teleport To Npc"] = true,
+		["Teleport Prehistoric Island"] = true,
+		["Teleport Player"] = true,
+		["Teleport Frozen Dimension"] = true,
+		["Teleport To Kitsune Island"] = true,
+		["Auto World"] = true,
+		["Auto New World"] = true,
+		["Auto Third World"] = true,
+		["Auto CDK"] = true,
+		["Auto Trial"] = true,
+		["Auto Trial Draco"] = true,
+		["Fully Trial Draco"] = true,
+		["Auto Saber"] = true,
+		["Auto Pole"] = true,
+		["Auto Yama"] = true,
+		["Auto Tushita"] = true,
+		["Auto Rainbow Haki"] = true,
+		["Auto Get Rainbow Haki"] = true,
+		["Auto UP Observation V2"] = true,
+		["Auto Observation V2"] = true,
+		["Auto Get Ghoul"] = true,
+		["Auto Get Cyborg"] = true,
+		["Auto Get Fully Cyborg"] = true,
+		["Auto Pull Lever"] = true,
+		["Auto Soul Guitar"] = true,
+		["Auto TTK"] = true,
+		["Auto Yoru Mini"] = true,
+		["Auto Yoru Mini (Hop Server)"] = true,
+		["Auto Finish Train Quest"] = true,
+		["Auto Finish Train Draco Quest"] = true,
+		["Auto Upgrade Race V2-V3"] = true,
+		["Auto Upgrade Race V2-V3 Draco"] = true,
+		["Auto Spawn Kitsune Island"] = true,
+		["Auto Touch Pad Haki"] = true,
+		["Auto Event Halloween"] = true,
+		["Auto Present Event"] = true,
+		["Auto Find Mirage"] = true,
+		["Auto Find Prehistoric Island"] = true,
+		["Auto Event Prehistoric Island"] = true,
+		["Fully Event Prehistoric Island"] = true,
+		["Collect Chest When Server Spawn God's Chalice or Fist of Darkness"] = true,
+		["Auto Collect Bone"] = true,
+		["Auto Collect Soul Ember"] = true,
+		["Auto Collect Berry"] = true,
+		["Auto Collect Egg"] = true,
+		["Auto Collect Egg Easter"] = true,
+		["Auto Slap Battle"] = true,
 		["Farm Observation"] = true,
-		["Farm Observation [ Đổi Server ]"] = true,
-		["Tự Động Chế Tạo Volcanic Magnet"] = true,
+		["Farm Observation [ Hop Server ]"] = true,
+		["Auto Crafting Volcanic Magnet"] = true,
 	}
 
 	local tbl2 = {
-		["Bỏ Qua Tấn Công Katakuri"] = true,
-		["Đổi Server Tìm Katakuri"] = true,
-		["Tự Động Nhiệm Vụ [Katakuri/Xương/Tyrant]"] = true,
-		["Tự Động Click"] = true,
-		["Tự Động Click Nhanh"] = true,
-		["Kéo Quái"] = true,
-		["Tấn Công Nhanh"] = true,
-		["Dùng Skill Nhanh Không Giữ"] = true,
-		["Dùng M1 Trái"] = true,
-		["Tự Động Bật Buso"] = true,
-		["Tự Động Bật Ken"] = true,
-		["Tự Động Né Skill Quái"] = true,
-		["Tự Động Vào Lại Khi Mất Kết Nối"] = true,
-		["Tự Động Vào Lại Khi Bị Kick"] = true,
-		["Chế Độ An Toàn"] = true,
-		["Tự Động Dịch Chuyển Bypass"] = true,
-		["Giữ Skill"] = true,
-		["Tự Động Thành Thạo Trái Nếu Max Level"] = true,
-		["Farm Thành Thạo [Súng/Trái] Gần Quái"] = true,
-		["Tấn Công Nguyên Liệu Nhanh"] = true,
-		["Tự Động Tấn Công Xương"] = true,
-		["Đổi Server Katakuri [Mirror Fractal]"] = true,
-		["Tự Động Bật V3"] = true,
-		["Tự Động Bật V4"] = true,
-		["Đổi Server Rip Indra [Valkyrie Helm]"] = true,
-		["Tự Động Tấn Công Không Gian Đóng Băng"] = true,
-		["Né Quái Biển"] = true,
-		["Tự Động Trang Bị Vũ Khí Sự Kiện Biển"] = true,
-		["Tự Động Bật Ken Sự Kiện Biển"] = true,
-		["Tự Động Bật Buso Sự Kiện Biển"] = true,
-		["Tự Động Dùng Skill V4 Sự Kiện Biển"] = true,
-		["Tự Động Dùng Skill Chủng Tộc V3 Sự Kiện Biển"] = true,
-		["Tự Động Né Skill Sự Kiện Biển"] = true,
-		["Tự Động Vào Lại Nếu Admin Vào"] = true,
-		["Bỏ Qua Leviathan"] = true,
-		["Bỏ Qua Cá Mập"] = true,
-		["Bỏ Qua Cá Mập Khổng Lồ"] = true,
-		["Bỏ Qua Cá Piranha"] = true,
-		["Bỏ Qua Thành Viên Thủy Thủ Đoàn"] = true,
-		["Bỏ Qua Tàu Ma"] = true,
-		["Bỏ Qua Quái Biển"] = true,
-		["Bỏ Qua Tàu"] = true,
-		["Tự Động Đổi Server [Ít Người]"] = true,
-		["Màn Hình Trắng"] = true,
-		["Màn Hình Đen"] = true,
-		["Tăng FPS"] = true,
-		["Hiển Thị Máu Quái"] = true,
-		["Hiển Thị Khoảng Cách Quái"] = true,
-		["Hiển Thị Khoảng Cách Người Chơi"] = true,
-		["Hiển Thị Máu Người Chơi"] = true,
-		["Cài Đặt Webhook"] = true,
-		["Thông Báo Người Chơi Vào"] = true,
-		["Thông Báo Người Chơi Rời"] = true,
-		["Tự Động Gửi Tin Nhắn Trong Server"] = true,
-		["Tự Động Chat Khi Admin Vào"] = true,
-		["Hiển Thị Canvas"] = true,
-		["Hiển Thị Tên Mục Tiêu"] = true,
-		["Hiển Thị Vũ Khí Mục Tiêu"] = true,
-		["Hiển Thị Khoảng Cách Mục Tiêu"] = true,
-		["Hiển Thị Máu Mục Tiêu"] = true,
-		["Hiển Thị Box Mục Tiêu"] = true,
-		["Hiển Thị Tracer Mục Tiêu"] = true,
-		["Khóa Camera"] = true,
-		["Hiển Thị Điểm Ngắm"] = true,
-		["Nhìn Vào Mục Tiêu"] = true,
-		["Tự Động Bật Ken PVP"] = true,
-		["Tự Động Bật Buso PVP"] = true,
-		["Tự Động Bật V3 PVP"] = true,
-		["Tự Động Bật V4 PVP"] = true,
-		["Tự Động Dịch"] = true,
-		["Tự Động Stats"] = true,
-		["Bỏ Qua Phòng Thủ"] = true,
-		["Chống AFK"] = true,
+		["Ignore Attack Katakuri"] = true,
+		["Hop Find Katakuri"] = true,
+		["Auto Quest [Katakuri/Bone/Tyrant]"] = true,
+		["Auto Click"] = true,
+		["Auto Click Fast"] = true,
+		["Bring Mob"] = true,
+		["Fast Attack"] = true,
+		["Use skill fast dont hold"] = true,
+		["Use M1 Fruit"] = true,
+		["Auto Turn On Buso"] = true,
+		["Auto Turn On Ken"] = true,
+		["Auto Dodge Skill Mobs"] = true,
+		["Auto Rejoin Disconnect"] = true,
+		["Auto rejoin Disconnect"] = true,
+		["Anti Report"] = true,
+		["Auto Rejoin If Kick"] = true,
+		["Auto Rejoin Kick"] = true,
+		["Safe Mode"] = true,
+		["Auto Teleport Bypass"] = true,
+		["Hold Skill"] = true,
+		["Auto Mastery Fruit If Max Level"] = true,
+		["Farm Mastery [Gun/Fruit] Near Mob"] = true,
+		["Fast Attack Material"] = true,
+		["Auto Attack Bone"] = true,
+		["Hop Server Katakuri [Mirror Fractal]"] = true,
+		["Auto Turn On V3"] = true,
+		["Auto Turn On V4"] = true,
+		["Hop Server Rip Indra [Valkyrie Helm]"] = true,
+		["Auto Attack Frozen Dimension"] = true,
+		["Dodge Mobs Sea"] = true,
+		["Auto Equip Weapon Sea Event"] = true,
+		["Auto Turn On Ken Sea Event"] = true,
+		["Auto Turn On Buso Sea Event"] = true,
+		["Auto Use Skill V4 Sea Event"] = true,
+		["Auto Use Skill Race V3 Sea Event"] = true,
+		["Auto Dodge Skill Sea Event"] = true,
+		["Auto Rejoin If Admin Join"] = true,
+		["Ignore Leviathan"] = true,
+		["Ignore Shark"] = true,
+		["Ignore Terror Shark"] = true,
+		["Ignore Piranha"] = true,
+		["Ignore Fish Crew Member"] = true,
+		["Ignore Ghost Ship"] = true,
+		["Ignore Sea Beast"] = true,
+		["Ignore Ship"] = true,
+		["Auto Hop Server [Low Player]"] = true,
+		["White Screen"] = true,
+		["Black Screen"] = true,
+		["Boost Fps"] = true,
+		["Show Health Mob"] = true,
+		["Show Distance Mob"] = true,
+		["Show Distance Player"] = true,
+		["Show Health Player"] = true,
+		["Webhook Setting"] = true,
+		["Notify Player Join"] = true,
+		["Notify Player Left"] = true,
+		["Auto Send Message In Server"] = true,
+		["Auto Chat When Admin Join"] = true,
+		["Show Canvas"] = true,
+		["Show Target Name"] = true,
+		["Show Weapon Target"] = true,
+		["Show Distance Target"] = true,
+		["Show Target Health"] = true,
+		["Show Target Box"] = true,
+		["Show Target Tracer"] = true,
+		["Lock Camera"] = true,
+		["Show Aim Point"] = true,
+		["Look At Target"] = true,
+		["Auto Turn On Ken PVP"] = true,
+		["Auto Turn On Buso PVP"] = true,
+		["Auto Turn On V3 PVP"] = true,
+		["Auto Turn On V4 PVP"] = true,
+		["Auto Translate"] = true,
+		["Auto Stats"] = true,
+		["Ignore Defense"] = true,
+		["Anti AFK"] = true,
 		Noclip = true,
 	}
 
@@ -548,7 +552,7 @@ local request_ = syn and syn.request or type(request) == "function" and request 
 getgenv().ExploitReq = request_
 
 if getgenv().LoadScript then
-	return print("Đã tải UI rồi")
+	return print("Double UI")
 end
 
 getgenv().CheckPlaceId = game.PlaceId == 100117331123089 and 100117331123089 or 7449423635
@@ -616,20 +620,20 @@ local uiOk, uiErr = pcall(function()
 		local cfg = getgenv().NoxCfg
 		local raw = game:HttpGet(cfg and cfg.UIURL or "https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/NoxUI.lua")
 		local fn, err = loadstring(raw)
-		if not fn then error(err or "Tải UI thất bại") end
+		if not fn then error(err or "UI loadstring failed") end
 		lib = fn()
 	end
 end)
 if not uiOk or not lib or not lib.CreateMain then
-	warn("[TeddyHub] Thư viện UI lỗi:", uiErr or "lib nil")
-	warn("[Nox] Không thể tải thư viện UI - script không hiển thị được GUI")
+	warn("[TeddyHub] UI library failed:", uiErr or "nil lib")
+	warn("[Nox] UI library could not be loaded - script cannot show GUI")
 	return
 end
 Main = lib.CreateMain({ Title = "Nox Hub", Desc = "Blox Fruits" })
-PageShop = Main.CreatePage({ Page_Name = "Cửa Hàng", Page_Title = "Cửa Hàng" })
+PageShop = Main.CreatePage({ Page_Name = "Shop", Page_Title = "Shop" })
 local options = lib.Options
 getgenv().Options = options
-SectionShopMisc = PageShop.CreateSection("Cửa Hàng Khác")
+SectionShopMisc = PageShop.CreateSection("Misc Shop")
 
 Remote = function(arg, arg2, arg3)
 	if not arg and arg3 then
@@ -773,47 +777,47 @@ REDEEM_CODES = {
 	"fruitconcepts",
 }
 
-SectionShopMisc.CreateButton({ Title = "Nhập Code" }, function()
+SectionShopMisc.CreateButton({ Title = "Redeem Code" }, function()
 	for _, v_3 in REDEEM_CODES, nil, nil do
 		game.ReplicatedStorage.Remotes.Redeem:InvokeServer(v_3)
 	end
 end)
 
-SectionShopMisc.CreateButton({ Title = "Dịch Chuyển Thế Giới Cũ" }, function()
+SectionShopMisc.CreateButton({ Title = "Teleport Old World" }, function()
 	game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer(unpack({ "TravelMain" }))
 end)
 
-SectionShopMisc.CreateButton({ Title = "Dịch Chuyển Tân Thế Giới" }, function()
+SectionShopMisc.CreateButton({ Title = "Teleport New World" }, function()
 	game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer(unpack({ "TravelDressrosa" }))
 end)
 
-SectionShopMisc.CreateButton({ Title = "Dịch Chuyển Đệ Tam Hải" }, function()
+SectionShopMisc.CreateButton({ Title = "Teleport Thid Sea" }, function()
 	game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer(unpack({ "TravelZou" }))
 end)
 
-SectionShopMisc.CreateButton({ Title = "Mua Dual Flintlock" }, function()
+SectionShopMisc.CreateButton({ Title = "Buy Dual Flintlock" }, function()
 	game.ReplicatedStorage.Remotes.CommF_:InvokeServer("BuyItem", "Dual Flintlock")
 end)
 
-SectionShopMisc.CreateButton({ Title = "Đổi Chủng Tộc" }, function()
+SectionShopMisc.CreateButton({ Title = "Reroll Race" }, function()
 	game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("BlackbeardReward", "Reroll", "2")
 end)
 
-SectionShopMisc.CreateButton({ Title = "Đặt Lại Stats" }, function()
+SectionShopMisc.CreateButton({ Title = "Reset Stats" }, function()
 	game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("BlackbeardReward", "Refund", "1")
 	game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("BlackbeardReward", "Refund", "2")
 end)
 
-SectionShopMisc.CreateButton({ Title = "Mua Chủng Tộc Cyborg" }, function()
+SectionShopMisc.CreateButton({ Title = "Buy Race Cyborg" }, function()
 	game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CyborgTrainer", "Buy")
 end)
 
-SectionShopMisc.CreateButton({ Title = "Mua Chủng Tộc Ghoul" }, function()
+SectionShopMisc.CreateButton({ Title = "Buy Race Ghoul" }, function()
 	game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("Ectoplasm", "BuyCheck", 4)
 	game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("Ectoplasm", "Change", 4)
 end)
 
-SectionShopFighting = PageShop.CreateSection("Cửa Hàng Võ Thuật")
+SectionShopFighting = PageShop.CreateSection("Fighting Shop")
 local chunk, v_3, v_4, n, n2, imageLabel, Players, ReplicatedStorage, RunService, tbl3
 
 do
@@ -1267,9 +1271,9 @@ do
 		end
 	end)
 
-	SectionShopAbilities = PageShop.CreateSection("Cửa Hàng Kỹ Năng")
+	SectionShopAbilities = PageShop.CreateSection("Abilities Shop")
 
-	SectionShopAbilities.CreateButton({ Title = "Nhảy Trời [ $10,000 Beli ]" }, function()
+	SectionShopAbilities.CreateButton({ Title = "Skyjump [ $10,000 Beli ]" }, function()
 		game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("BuyHaki", "Geppo")
 	end)
 
@@ -1277,7 +1281,7 @@ do
 		game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("BuyHaki", "Buso")
 	end)
 
-	SectionShopAbilities.CreateButton({ Title = "Observation Haki [ $750,000 Beli ]" }, function()
+	SectionShopAbilities.CreateButton({ Title = "Observation haki [ $750,000 Beli ]" }, function()
 		game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("KenTalk", "Buy")
 	end)
 
@@ -1285,23 +1289,23 @@ do
 		game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("BuyHaki", "Soru")
 	end)
 
-	PageStatusAndServer = Main.CreatePage({ Page_Name = "Trạng Thái & Server", Page_Title = "Trạng Thái & Server" })
-	SectionStatus = PageStatusAndServer.CreateSection("Trạng Thái")
-	TimerLabel = SectionStatus.CreateLabel({ Title = "Đồng Hồ" })
-	TimerServerLabel = SectionStatus.CreateLabel({ Title = "Đồng Hồ Server" })
-	NextTimerServerLabel = SectionStatus.CreateLabel({ Title = "Lần Sau Xuất Hiện Fist of Darkness hoặc God's Chalice" })
+	PageStatusAndServer = Main.CreatePage({ Page_Name = "Status And Server", Page_Title = "Status And Server" })
+	SectionStatus = PageStatusAndServer.CreateSection("Status")
+	TimerLabel = SectionStatus.CreateLabel({ Title = "Timer" })
+	TimerServerLabel = SectionStatus.CreateLabel({ Title = "Timer Server" })
+	NextTimerServerLabel = SectionStatus.CreateLabel({ Title = "Next Time Spawn Fist of Darkness or God's Chalice" })
 	StatusEliteHunter = SectionStatus.CreateLabel({ Title = "Elite" })
-	StatusTyrant = SectionStatus.CreateLabel({ Title = "Mắt Triệu Hồi Tyrant" })
-	StatusKatakuri = SectionStatus.CreateLabel({ Title = "Triệu Hồi Katakuri" })
-	Statusspy = SectionStatus.CreateLabel({ Title = "Trạng Thái SPY" })
+	StatusTyrant = SectionStatus.CreateLabel({ Title = "Eyes Summon Tyrant" })
+	StatusKatakuri = SectionStatus.CreateLabel({ Title = "Summon Katakuri" })
+	Statusspy = SectionStatus.CreateLabel({ Title = "Status SPY" })
 	StatusMirage = SectionStatus.CreateLabel({ Title = "Mirage" })
-	StatusPrehistoricIsland = SectionStatus.CreateLabel({ Title = "Đảo Tiền Sử" })
-	StatusFrozenDimension = SectionStatus.CreateLabel({ Title = "Không Gian Đóng Băng" })
-	StatusMoon = SectionStatus.CreateLabel({ Title = "Mặt Trăng" })
-	StatusGear = SectionStatus.CreateLabel({ Title = "Trạng Thái Acient One" })
+	StatusPrehistoricIsland = SectionStatus.CreateLabel({ Title = "Prehistoric Island" })
+	StatusFrozenDimension = SectionStatus.CreateLabel({ Title = "Frozen Dimension" })
+	StatusMoon = SectionStatus.CreateLabel({ Title = "Moon" })
+	StatusGear = SectionStatus.CreateLabel({ Title = "Acient One Status" })
 	SectionServer = PageStatusAndServer.CreateSection("Server")
 
-	SectionServer.CreateButton({ Title = "Mở Trình Duyệt Server (Ít Người và Ping Thấp)" }, function()
+	SectionServer.CreateButton({ Title = "Open Gui Server Browser (Low Player and Ping)" }, function()
 		local HttpService_ = game:GetService("HttpService")
 		game:GetService("TeleportService")
 		local Players2 = game:GetService("Players")
@@ -1309,7 +1313,7 @@ do
 		local placeId = game.PlaceId
 		local request_2 = syn and syn.request or http_request or request
 		if not request_2 then
-			warn("[DuyệtServer] Executor không hỗ trợ http_request")
+			warn("[ServerBrowser] Executor does not support http_request")
 			return
 		end
 
@@ -1440,7 +1444,7 @@ do
 			Size = UDim2.new(0, 300, 0, 18),
 			Position = UDim2.new(0, 18, 0, 9),
 			BackgroundTransparency = 1,
-			Text = "DUYỆT SERVER",
+			Text = "SERVER BROWSER",
 			TextColor3 = tbl7.TEXT_PRI,
 			Font = Enum.Font.GothamBold,
 			TextSize = 13,
@@ -1451,7 +1455,7 @@ do
 			Size = UDim2.new(0, 360, 0, 14),
 			Position = UDim2.new(0, 18, 0, 30),
 			BackgroundTransparency = 1,
-			Text = "TRANG CACHE · TẢI THÊM · ÍT NGƯỜI / PING THẤP",
+			Text = "CACHE PAGE · LOAD MORE · LOWEST PLAYER / PING",
 			TextColor3 = tbl7.TEXT_DIM,
 			Font = Enum.Font.Gotham,
 			TextSize = 10,
@@ -1497,7 +1501,7 @@ do
 			Size = UDim2.new(1, -300, 1, 0),
 			Position = UDim2.new(0, 26, 0, 0),
 			BackgroundTransparency = 1,
-			Text = "SẴN SÀNG",
+			Text = "READY",
 			TextColor3 = tbl7.TEXT_SEC,
 			Font = Enum.Font.Gotham,
 			TextSize = 11,
@@ -1509,7 +1513,7 @@ do
 			Position = UDim2.new(1, -270, 0.5, -13),
 			BackgroundColor3 = Color3.fromRGB(14, 22, 40),
 			BorderSizePixel = 0,
-			Text = "LÀM MỚI",
+			Text = "REFRESH",
 			TextColor3 = Color3.fromRGB(100, 140, 200),
 			Font = Enum.Font.GothamBold,
 			TextSize = 10,
@@ -1524,7 +1528,7 @@ do
 			Position = UDim2.new(1, -182, 0.5, -13),
 			BackgroundColor3 = Color3.fromRGB(16, 32, 24),
 			BorderSizePixel = 0,
-			Text = "TẢI THÊM",
+			Text = "LOAD MORE",
 			TextColor3 = tbl7.GREEN,
 			Font = Enum.Font.GothamBold,
 			TextSize = 10,
@@ -1539,7 +1543,7 @@ do
 			Position = UDim2.new(1, -94, 0.5, -13),
 			BackgroundColor3 = Color3.fromRGB(38, 18, 18),
 			BorderSizePixel = 0,
-			Text = "ĐẶT LẠI",
+			Text = "RESET",
 			TextColor3 = tbl7.RED,
 			Font = Enum.Font.GothamBold,
 			TextSize = 10,
@@ -1571,7 +1575,7 @@ do
 
 		fn7("#", 14, 28)
 		fn7("JOB ID", 42, 170)
-		fn7("NGƯỜI CHƠI", 220, 80)
+		fn7("PLAYERS", 220, 80)
 		fn7("PING", 310, 60)
 
 		local ScrollingFrame = fn("ScrollingFrame", {
@@ -1615,7 +1619,7 @@ do
 			Size = UDim2.new(0.5, -14, 1, 0),
 			Position = UDim2.new(0.5, 0, 0, 0),
 			BackgroundTransparency = 1,
-			Text = "ĐANG HIỂN THỊ 0 / 0",
+			Text = "SHOWING 0 / 0",
 			TextColor3 = tbl7.TEXT_DIM,
 			Font = Enum.Font.Gotham,
 			TextSize = 9,
@@ -1635,7 +1639,7 @@ do
 			Size = UDim2.new(1, -20, 0, 36),
 			Position = UDim2.new(0, 10, 0.5, 10),
 			BackgroundTransparency = 1,
-			Text = "ĐANG QUÉT SERVER...",
+			Text = "SCANNING SERVERS...",
 			TextColor3 = tbl7.CYAN,
 			Font = Enum.Font.GothamBold,
 			TextSize = 10,
@@ -1660,7 +1664,7 @@ do
 			Size = UDim2.new(1, -12, 1, 0),
 			Position = UDim2.new(0, 6, 0, 0),
 			BackgroundTransparency = 1,
-			Text = "⏳ 429 BỊ GIỚI HẠN — ĐANG CHỜ...",
+			Text = "⏳ 429 RATE LIMITED — WAITING...",
 			TextColor3 = tbl7.AMBER,
 			Font = Enum.Font.GothamBold,
 			TextSize = 10,
@@ -1696,7 +1700,7 @@ do
 			Size = UDim2.new(1, -12, 1, 0),
 			Position = UDim2.new(0, 6, 0, 0),
 			BackgroundTransparency = 1,
-			Text = "SẴN SÀNG",
+			Text = "READY",
 			TextColor3 = tbl7.CYAN,
 			Font = Enum.Font.GothamBold,
 			TextSize = 10,
@@ -1727,14 +1731,14 @@ do
 
 		local function fn12(arg)
 			return ({
-				RATE_LIMIT = "429 BỊ GIỚI HẠN — QUÁ NHIỀU YÊU CẦU",
-				FORBIDDEN = "403 BỊ CHẶN — KHÔNG CÓ QUYỀN",
-				UNAUTHORIZED = "401 CHƯA XÁC THỰC",
-				SERVER_ERROR = "LỖI SERVER ROBLOX 5xx",
-				NETWORK_ERROR = "LỖI MẠNG / EXECUTOR",
-				INVALID_JSON = "JSON KHÔNG HỢP LỆ",
-				EMPTY_BODY = "PHẢN HỒI RỖNG",
-			})[arg] or "YÊU CẦU THẤT BẠI: " .. tostring(arg)
+				RATE_LIMIT = "429 RATE LIMITED — TOO MANY REQUESTS",
+				FORBIDDEN = "403 FORBIDDEN — ACCESS BLOCKED",
+				UNAUTHORIZED = "401 UNAUTHORIZED",
+				SERVER_ERROR = "5xx ROBLOX SERVER ERROR",
+				NETWORK_ERROR = "NETWORK / EXECUTOR ERROR",
+				INVALID_JSON = "INVALID JSON RESPONSE",
+				EMPTY_BODY = "EMPTY RESPONSE BODY",
+			})[arg] or "REQUEST FAILED: " .. tostring(arg)
 		end
 
 		local function fn13(arg, arg2)
@@ -1767,7 +1771,7 @@ do
 						n4 = math.pow(tbl6.RETRY_BASE, i + 1) + fn6()
 					end
 
-					local text = string.format("⏳ 429 BỊ GIỚI HẠN — CHỜ %.0fs RỒI THỬ LẠI (%d/%d)", n4, i + 1, tbl6.RETRY_MAX)
+					local text = string.format("⏳ 429 RATE LIMITED — WAITING %.0fs THEN RETRYING (%d/%d)", n4, i + 1, tbl6.RETRY_MAX)
 
 					if arg2 then
 						fn8(text)
@@ -1778,17 +1782,17 @@ do
 					end
 
 					local amber = tbl7.AMBER
-					fn11("BỊ GIỚI HẠN — CHỜ " .. math.floor(n4) .. "s", amber)
+					fn11("RATE LIMITED — WAITING " .. math.floor(n4) .. "s", amber)
 					local amber2 = tbl7.AMBER
-					fn10(string.format("⏳ 429 — THỬ LẠI SAU %.0fs", n4), amber2)
-					warn(string.format("[DuyệtServer] 429 — chờ %.1fs (lần %d/%d)", n4, i + 1, tbl6.RETRY_MAX))
+					fn10(string.format("⏳ 429 — RETRYING IN %.0fs", n4), amber2)
+					warn(string.format("[ServerBrowser] 429 — waiting %.1fs (attempt %d/%d)", n4, i + 1, tbl6.RETRY_MAX))
 					local n5 = math.floor(n4)
 
 					task.spawn(function()
 						while n5 > 0 do
 							task.wait(1)
 							n5 -= 1
-							local text2 = string.format("⏳ 429 BỊ GIỚI HẠN — CÒN %.0fs (%d/%d)", n5, i + 1, tbl6.RETRY_MAX)
+							local text2 = string.format("⏳ 429 RATE LIMITED — %.0fs REMAINING (%d/%d)", n5, i + 1, tbl6.RETRY_MAX)
 
 							if arg2 then
 								if Frame8.Visible then
@@ -1926,7 +1930,7 @@ do
 				Size = UDim2.new(0, 80, 0, 14),
 				Position = UDim2.new(0, 44, 0, 26),
 				BackgroundTransparency = 1,
-				Text = playing .. "/" .. maxPlayers .. " người chơi",
+				Text = playing .. "/" .. maxPlayers .. " players",
 				TextColor3 = tbl7.TEXT_DIM,
 				Font = Enum.Font.Gotham,
 				TextSize = 9,
@@ -1977,7 +1981,7 @@ do
 				Position = UDim2.new(1, -82, 0.5, -14),
 				BackgroundColor3 = Color3.fromRGB(10, 30, 18),
 				BorderSizePixel = 0,
-				Text = "VÀO",
+				Text = "JOIN",
 				TextColor3 = tbl7.GREEN,
 				Font = Enum.Font.GothamBold,
 				TextSize = 10,
@@ -1988,15 +1992,15 @@ do
 			fn5(TextButton5, Color3.fromRGB(10, 30, 18), color5(8, 44, 24))
 
 			TextButton5.MouseButton1Click:Connect(function()
-				fn10("ĐANG DỊCH CHUYỂN ĐẾN " .. tostring(arg.id):sub(1, 16) .. "...", tbl7.CYAN)
+				fn10("TELEPORTING TO " .. tostring(arg.id):sub(1, 16) .. "...", tbl7.CYAN)
 
 				local ok, result = pcall(function()
 					game:GetService("ReplicatedStorage").__ServerBrowser:InvokeServer("teleport", arg.id)
 				end)
 
 				if not ok then
-					fn10("DỊCH CHUYỂN THẤT BẠI: " .. tostring(result), tbl7.RED)
-					fn11("DỊCH CHUYỂN THẤT BẠI", tbl7.RED)
+					fn10("TELEPORT FAILED: " .. tostring(result), tbl7.RED)
+					fn11("TELEPORT FAILED", tbl7.RED)
 				end
 			end)
 		end
@@ -2012,13 +2016,13 @@ do
 			end
 
 			ScrollingFrame.CanvasSize = UDim2.new(0, 0, 0, UIListLayout.AbsoluteContentSize.Y + 16)
-			TextLabel3.Text = "ĐANG HIỂN THỊ " .. n4 .. " / " .. n3
-			TextLabel2.Text = "PLACE · " .. tostring(placeId) .. " · TRANG " .. tostring(tbl5.pages)
+			TextLabel3.Text = "SHOWING " .. n4 .. " / " .. n3
+			TextLabel2.Text = "PLACE · " .. tostring(placeId) .. " · PAGE " .. tostring(tbl5.pages)
 
 			if tbl5.finished then
-				fn11("CACHE XONG — " .. n3 .. " SERVER", tbl7.GREEN_GLOW)
+				fn11("CACHE DONE — " .. n3 .. " SERVERS", tbl7.GREEN_GLOW)
 			else
-				fn11("ĐÃ LƯU CACHE — " .. n3 .. " SERVER — TRANG " .. tbl5.pages, tbl7.CYAN)
+				fn11("CACHE SAVED — " .. n3 .. " SERVERS — PAGE " .. tbl5.pages, tbl7.CYAN)
 			end
 		end
 
@@ -2030,10 +2034,10 @@ do
 			tbl5.pages = 0
 			fn9()
 			fn14()
-			TextLabel3.Text = "ĐANG HIỂN THỊ 0 / 0"
+			TextLabel3.Text = "SHOWING 0 / 0"
 			TextLabel2.Text = "PLACE · " .. tostring(placeId)
-			fn11("ĐÃ ĐẶT LẠI CACHE", tbl7.RED)
-			fn10("ĐÃ ĐẶT LẠI CACHE", tbl7.RED)
+			fn11("CACHE RESET", tbl7.RED)
+			fn10("CACHE RESET", tbl7.RED)
 		end
 
 		local flag2 = false
@@ -2051,8 +2055,8 @@ do
 			TextButton2.Active = false
 			TextButton3.Active = false
 			TextButton4.Active = false
-			TextButton2.Text = "ĐANG TẢI"
-			TextButton3.Text = "CHỜ"
+			TextButton2.Text = "LOADING"
+			TextButton3.Text = "WAIT"
 			local n3 = 0
 			local v_5
 
@@ -2070,10 +2074,10 @@ do
 						Frame7.Visible = false
 					else
 						Frame7.Visible = true
-						TextLabel4.Text = "ĐANG QUÉT TRANG " .. tbl5.pages .. "…"
+						TextLabel4.Text = "SCANNING PAGE " .. tbl5.pages .. "…"
 					end
 
-					fn11("TRANG " .. tbl5.pages .. " — " .. #tbl5.servers .. " TÌM THẤY", tbl7.AMBER)
+					fn11("PAGE " .. tbl5.pages .. " — " .. #tbl5.servers .. " FOUND", tbl7.AMBER)
 					local str = ("https://games.roblox.com/v1/games/%d/servers/Public?sortOrder=Asc&limit=100"):format(placeId)
 					local v_6 = fn13
 					local str2
@@ -2096,7 +2100,7 @@ do
 
 						fn11(v_8, tbl7.RED)
 						fn10(v_8, tbl7.RED)
-						warn("[DuyệtServer] " .. v_8 .. " | Trang: " .. tbl5.pages)
+						warn("[ServerBrowser] " .. v_8 .. " | Page: " .. tbl5.pages)
 						break
 					else
 						local v_8 = ipairs
@@ -2122,7 +2126,7 @@ do
 						end
 
 						if not tbl5.finished and n3 < arg then
-							local text = string.format("XONG TRANG %d — CHỜ %.1fs…", tbl5.pages, tbl6.PAGE_DELAY)
+							local text = string.format("PAGE %d DONE — WAITING %.1fs…", tbl5.pages, tbl6.PAGE_DELAY)
 
 							if #tbl5.servers > 0 then
 								fn19()
@@ -2152,26 +2156,26 @@ do
 
 			if v_5 then
 				if #tbl5.servers > 0 then
-					local str = " — ĐANG HIỂN THỊ " .. #tbl5.servers .. " ĐÃ CACHE"
+					local str = " — SHOWING " .. #tbl5.servers .. " CACHED"
 					fn10(fn12(v_5) .. str, tbl7.AMBER)
-					local str2 = " | MỘT PHẦN " .. #tbl5.servers
+					local str2 = " | PARTIAL " .. #tbl5.servers
 					fn11(fn12(v_5) .. str2, tbl7.AMBER)
 				else
 					local red = tbl7.RED
 					fn11(fn12(v_5), red)
 				end
 			elseif tbl5.finished then
-				fn11("QUÉT XONG — " .. #tbl5.servers .. " SERVER", tbl7.GREEN_GLOW)
-				fn10("QUÉT HOÀN TẤT — " .. #tbl5.servers .. " SERVER", tbl7.GREEN_GLOW)
+				fn11("FULL SCAN DONE — " .. #tbl5.servers .. " SERVERS", tbl7.GREEN_GLOW)
+				fn10("SCAN COMPLETE — " .. #tbl5.servers .. " SERVERS", tbl7.GREEN_GLOW)
 			else
-				fn11("ĐÃ LƯU TRANG — NHẤN TẢI THÊM ĐỂ TIẾP TỤC", tbl7.CYAN)
+				fn11("PAGE SAVED — CLICK LOAD MORE TO CONTINUE", tbl7.CYAN)
 			end
 
 			TextButton2.Active = true
 			TextButton3.Active = true
 			TextButton4.Active = true
-			TextButton2.Text = "LÀM MỚI"
-			TextButton3.Text = "TẢI THÊM"
+			TextButton2.Text = "REFRESH"
+			TextButton3.Text = "LOAD MORE"
 			flag2 = false
 		end
 
@@ -2183,7 +2187,7 @@ do
 				if #tbl5.servers > 0 and n3 <= tbl6.CACHE_TIME then
 					fn19()
 					local cyan = tbl7.CYAN
-					fn10("CACHE VẪN MỚI (" .. math.floor(tbl6.CACHE_TIME - n3) .. "s) — ĐẶT LẠI ĐỂ TẢI LẠI", cyan)
+					fn10("CACHE STILL FRESH (" .. math.floor(tbl6.CACHE_TIME - n3) .. "s) — RESET TO RELOAD", cyan)
 					return
 				end
 
@@ -2194,8 +2198,8 @@ do
 		TextButton3.MouseButton1Click:Connect(function()
 			task.spawn(function()
 				if tbl5.finished then
-					fn10("ĐÃ TẢI HẾT TRANG — KHÔNG CÒN SERVER", tbl7.AMBER)
-					fn11("KHÔNG CÒN TRANG", tbl7.AMBER)
+					fn10("ALL PAGES LOADED — NO MORE SERVERS", tbl7.AMBER)
+					fn11("NO MORE PAGES", tbl7.AMBER)
 					return
 				end
 
@@ -2218,15 +2222,15 @@ do
 	local str = ""
 
 	SectionServer.CreateBox({
-		Title = "Nhập JobId Thường Và JobId BananaCat",
-		Placeholder = "Nhập vào đây",
+		Title = "Input JobId Normal And JobId BananaCat",
+		Placeholder = "Type here",
 		Number = false,
 		Default = nil,
 	}, function(arg)
 		str = arg
 	end)
 
-	SectionServer.CreateToggle({ Title = "Spam Vào", Desc = nil, Default = Settings["Spam Join"] or false }, function(arg)
+	SectionServer.CreateToggle({ Title = "Spam Join", Desc = nil, Default = Settings["Spam Join"] or false }, function(arg)
 		SaveSettings("Spam Join", arg)
 	end)
 
@@ -2252,7 +2256,7 @@ do
 		end }
 	end
 
-		chunk = loadstring([[local function EQ(a, r)
+	chunk = loadstring([[local function EQ(a, r)
  local b, c = nil, nil
  local success = pcall(function()
  b, c = a, r
@@ -2876,7 +2880,7 @@ return ebgzqifrwa, lebidlyjyf
 		if ok then
 			arg3.done = true
 		else
-			warn("Dịch chuyển thất bại:", arg, result)
+			warn("Teleport thất bại:", arg, result)
 		end
 	end
 
@@ -2903,7 +2907,7 @@ return ebgzqifrwa, lebidlyjyf
 		end
 	end
 
-	SectionServer.CreateButton({ Title = "Vào JobId" }, function()
+	SectionServer.CreateButton({ Title = "Join JobId" }, function()
 		if Settings["Spam Join"] then
 			while task.wait() do
 				local v_5 = str
@@ -2933,7 +2937,7 @@ return ebgzqifrwa, lebidlyjyf
 		end
 	end)
 
-	SectionServer.CreateButton({ Title = "Sao Chép JobId" }, function()
+	SectionServer.CreateButton({ Title = "Copy JobId" }, function()
 		setclipboard(tostring(game.JobId))
 	end)
 
@@ -2978,7 +2982,7 @@ return ebgzqifrwa, lebidlyjyf
 		local timeHopServer = arg or Settings["Time Hop Server"] or 5
 
 		pcall(function()
-			v_2(game:GetService("ReplicatedStorage").Notification).new("<Color=Red>Banana Cat Hub : Chờ " .. timeHopServer .. "s [Đổi Server]<Color=/>"):Display()
+			v_2(game:GetService("ReplicatedStorage").Notification).new("<Color=Red>Banana Cat Hub : Wait " .. timeHopServer .. "s [Hop Server]<Color=/>"):Display()
 		end)
 
 		local function fn()
@@ -3043,19 +3047,19 @@ return ebgzqifrwa, lebidlyjyf
 
 		while wait(timeHopServer) do
 			pcall(function()
-				v_2(game:GetService("ReplicatedStorage").Notification).new("<Color=Red>Banana Cat Hub : Đổi Server<Color=/>"):Display()
+				v_2(game:GetService("ReplicatedStorage").Notification).new("<Color=Red>Banana Cat Hub : Hop Server<Color=/>"):Display()
 			end)
 
 			fn()
 		end
 	end
 
-	SectionServer.CreateButton({ Title = "Đổi Server" }, function()
+	SectionServer.CreateButton({ Title = "Hop Server" }, function()
 		HopServer()
 	end)
 
 	HopLessAll = function()
-		v_2(game:GetService("ReplicatedStorage").Notification).new("<Color=Red>Banana Hub : Đổi Server<Color=/>"):Display()
+		v_2(game:GetService("ReplicatedStorage").Notification).new("<Color=Red>Banana Hub : Hop Server<Color=/>"):Display()
 		local placeId = game.PlaceId
 		local tbl6 = {}
 		local str2 = ""
@@ -3130,7 +3134,7 @@ return ebgzqifrwa, lebidlyjyf
 		end
 	end
 
-	SectionServer.CreateButton({ Title = "Đổi Server Ít Người" }, function()
+	SectionServer.CreateButton({ Title = "Hop Server Less People" }, function()
 		HopLessAll()
 	end)
 
@@ -3160,13 +3164,13 @@ return ebgzqifrwa, lebidlyjyf
 	CheckMoon = function()
 		local v_5 = MoonTextureId()
 		local flag = v_5 == "http://www.roblox.com/asset/?id=9709149431" or v_5 == "http://www.roblox.com/asset/?id=9709149052"
-		local str2 = "Trăng Xấu"
+		local str2 = "Bad Moon"
 
 		if flag then
 			if v_5 == "http://www.roblox.com/asset/?id=9709149431" then
-				str2 = "Trăng Tròn"
+				str2 = "Full Moon"
 			elseif v_5 == "http://www.roblox.com/asset/?id=9709149052" then
-				str2 = "Đêm Tiếp Theo"
+				str2 = "Next Night"
 			end
 		end
 
@@ -3190,10 +3194,10 @@ return ebgzqifrwa, lebidlyjyf
 
 	function8 = function()
 		local clockTime = game.Lighting.ClockTime
-		if CheckMoon() == "Trăng Tròn" and clockTime <= 5 then
-			return tostring(function6()) .. " ( Trăng Kết Thúc Sau " .. math.floor(5 - clockTime) .. " Phút )"
+		if CheckMoon() == "Full Moon" and clockTime <= 5 then
+			return tostring(function6()) .. " ( Will End Moon In " .. math.floor(5 - clockTime) .. " Minutes )"
 		end
-		local flag = CheckMoon() == "Trăng Tròn"
+		local flag = CheckMoon() == "Full Moon"
 		local flag2
 
 		if flag then
@@ -3203,23 +3207,23 @@ return ebgzqifrwa, lebidlyjyf
 		end
 
 		if flag2 then
-			return tostring(function6()) .. " ( Trăng Giả )"
+			return tostring(function6()) .. " ( Fake Moon )"
 		end
 
-		if CheckMoon() == "Trăng Tròn" and clockTime > 12 and clockTime < 18 then
-			return tostring(function6()) .. " ( Trăng Tròn Sau " .. math.floor(18 - clockTime) .. " Phút )"
+		if CheckMoon() == "Full Moon" and clockTime > 12 and clockTime < 18 then
+			return tostring(function6()) .. " ( Will Full Moon In " .. math.floor(18 - clockTime) .. " Minutes )"
 		end
 
-		if CheckMoon() == "Trăng Tròn" and clockTime > 18 and clockTime <= 24 then
-			return tostring(function6()) .. " ( Trăng Kết Thúc Sau " .. math.floor(30 - clockTime) .. " Phút )"
+		if CheckMoon() == "Full Moon" and clockTime > 18 and clockTime <= 24 then
+			return tostring(function6()) .. " ( Will End Moon In " .. math.floor(30 - clockTime) .. " Minutes )"
 		end
 
-		if CheckMoon() == "Đêm Tiếp Theo" and clockTime < 12 then
-			return tostring(function6()) .. " ( Trăng Tròn Sau " .. math.floor(18 - clockTime) .. " Phút )"
+		if CheckMoon() == "Next Night" and clockTime < 12 then
+			return tostring(function6()) .. " ( Will Full Moon In " .. math.floor(18 - clockTime) .. " Minutes )"
 		end
 
-		if CheckMoon() == "Đêm Tiếp Theo" and clockTime > 12 then
-			return tostring(function6()) .. " ( Trăng Tròn Sau " .. math.floor(30 - clockTime) .. " Phút )"
+		if CheckMoon() == "Next Night" and clockTime > 12 then
+			return tostring(function6()) .. " ( Will Full Moon In " .. math.floor(30 - clockTime) .. " Minutes )"
 		end
 		return tostring(function6())
 	end
@@ -3242,11 +3246,11 @@ return ebgzqifrwa, lebidlyjyf
 				end)
 
 				if response == 1 or response == 2 or response == 3 or response == 4 then
-					return "Sẵn Sàng Thử Thách"
+					return "Ready For Trial"
 				end
 			end
 
-			return "Bạn chưa đạt được sự vĩ đại"
+			return "You have yet to achieve greatness"
 		end
 
 		local v_5 = nil
@@ -3261,40 +3265,40 @@ return ebgzqifrwa, lebidlyjyf
 		end)
 
 		if v_5 == 1 then
-			return "Cần Luyện Tập Thêm"
+			return "Required Train More"
 		end
 
 		if v_5 == 2 or v_5 == 4 or v_5 == 7 then
-			return "Có Thể Mua Gear Với " .. tostring(v_7 or 0) .. " Mảnh"
+			return "Can Buy Gear With " .. tostring(v_7 or 0) .. " Fragments"
 		end
 
 		if v_5 == 3 then
-			return "Cần Luyện Tập Thêm"
+			return "Required Train More"
 		end
 
 		if v_5 == 5 then
-			return "Bạn Đã Hoàn Thành Chủng Tộc."
+			return "You Are Done Your Race."
 		end
 
 		if v_5 == 6 then
-			return "Nâng cấp hoàn thành: " .. tostring((v_6 or 2) - 2) .. "/3, Cần Luyện Tập Thêm"
+			return "Upgrades completed: " .. tostring((v_6 or 2) - 2) .. "/3, Need Trains More"
 		end
 
 		if v_5 ~= 8 then
 			if v_5 == 0 then
-				return "Sẵn Sàng Thử Thách"
+				return "Ready For Trial"
 			end
-			return "Bạn chưa đạt được sự vĩ đại"
+			return "You have yet to achieve greatness"
 		end
 
-		return "Còn Lại " .. tostring(10 - (v_6 or 0)) .. " buổi luyện tập."
+		return "Remaining " .. tostring(10 - (v_6 or 0)) .. " training sessions."
 	end
 
 	local function fn()
 		local localPlayer2 = game.Players.LocalPlayer
 		localPlayer2 = localPlayer2 and localPlayer2.Character
 		if not localPlayer2 or not localPlayer2:FindFirstChild("RaceTransformed") then
-			return "Bạn chưa đạt được sự vĩ đại"
+			return "You have yet to achieve greatness"
 		end
 		local v_5 = nil
 		local v_6 = nil
@@ -3308,33 +3312,33 @@ return ebgzqifrwa, lebidlyjyf
 		end)
 
 		if v_5 == 1 then
-			return "Cần Luyện Tập Thêm"
+			return "Required Train More"
 		end
 
 		if v_5 == 2 or v_5 == 4 or v_5 == 7 then
-			return "Có Thể Mua Gear Với " .. tostring(v_7 or 0) .. " Mảnh"
+			return "Can Buy Gear With " .. tostring(v_7 or 0) .. " Fragments"
 		end
 
 		if v_5 == 3 then
-			return "Cần Luyện Tập Thêm"
+			return "Required Train More"
 		end
 
 		if v_5 == 5 then
-			return "Bạn Đã Hoàn Thành Chủng Tộc."
+			return "You Are Done Your Race."
 		end
 
 		if v_5 == 6 then
-			return "Nâng cấp hoàn thành: " .. tostring((v_6 or 2) - 2) .. "/3, Cần Luyện Tập Thêm"
+			return "Upgrades completed: " .. tostring((v_6 or 2) - 2) .. "/3, Need Trains More"
 		end
 
 		if v_5 ~= 8 then
 			if v_5 == 0 then
-				return "Sẵn Sàng Thử Thách"
+				return "Ready For Trial"
 			end
-			return "Bạn chưa đạt được sự vĩ đại"
+			return "You have yet to achieve greatness"
 		end
 
-		return "Còn Lại " .. tostring(10 - (v_6 or 0)) .. " buổi luyện tập."
+		return "Remaining " .. tostring(10 - (v_6 or 0)) .. " training sessions."
 	end
 
 	local v_5 = nil
@@ -3355,7 +3359,7 @@ return ebgzqifrwa, lebidlyjyf
 
 	CheckGoTrain = function()
 		local v_6 = CheckAcientOneStatus()
-		if string.find(v_6, "Nâng cấp hoàn thành") or v_6 == "Cần Luyện Tập Thêm" or string.find(v_6, "buổi luyện tập.") or string.find(v_6, "Có Thể Mua Gear") then
+		if string.find(v_6, "Upgrades completed") or v_6 == "Required Train More" or string.find(v_6, "training sessions.") or string.find(v_6, "Can Buy Gear") then
 			return true
 		end
 	end
@@ -3365,9 +3369,9 @@ return ebgzqifrwa, lebidlyjyf
 		local str2
 
 		if clockTime >= 18 or clockTime < 5 then
-			str2 = "Đêm"
+			str2 = "Night"
 		else
-			str2 = "Ngày"
+			str2 = "Day"
 		end
 
 		return str2
@@ -3377,12 +3381,12 @@ return ebgzqifrwa, lebidlyjyf
 		if game.PlaceId == getgenv().CheckPlaceId then
 			if game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("CommF_"):InvokeServer("InfoLeviathan", "1") ~= -1 then
 				if game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("CommF_"):InvokeServer("InfoLeviathan", "1") == 5 then
-					return "Bạn có thể tìm Leviathan bây giờ"
+					return "You can find leviathan now"
 				end
-				return "Mua Tìm Leviathan"
+				return "Buy Find leviathan"
 			end
 
-			return "TÔI KHÔNG BIẾT"
+			return "I DONT KNOW"
 		end
 
 		return "..."
