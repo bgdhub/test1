@@ -626,7 +626,7 @@ if not uiOk or not lib or not lib.CreateMain then
 	warn("[Nox] UI library could not be loaded - script cannot show GUI")
 	return
 end
-Main = lib.CreateMain({ Title = "Nox Hub", Desc = "Blox Fruits" })
+Main = lib.CreateMain({ Title = "Bgd Hub", Desc = "Blox Fruits" })
 PageShop = Main.CreatePage({ Page_Name = "Shop", Page_Title = "Shop" })
 local options = lib.Options
 getgenv().Options = options
@@ -7504,7 +7504,7 @@ MasteryFarmSection.CreateToggle({ Title = "Farm Mastery", Desc = nil, Default = 
 	SaveSettings("Farm Mastery", arg)
 
 	if arg and not Settings["Start Farm"] then
-		lib.CreateNoti({ Title = "Nox Hub", Desc = "Turn On Start Farm Plz", ShowTime = 5 })
+		lib.CreateNoti({ Title = "Bgd Hub", Desc = "Turn On Start Farm Plz", ShowTime = 5 })
 	end
 end)
 
@@ -9146,7 +9146,7 @@ do
 
 	BossDoughKingSection.CreateToggle({ Title = "Summon Dough King", Desc = nil, Default = Settings["Summon Dough King"] or false }, function(arg)
 		if arg and not Settings["Attack Dough King"] then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Turn On Attack Dough King Plz", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Turn On Attack Dough King Plz", ShowTime = 5 })
 		end
 
 		if arg then
@@ -9168,7 +9168,7 @@ do
 		Default = Settings["Hop Find Dough King"] or false,
 	}, function(arg)
 		if arg and not Settings["Attack Dough King"] then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Turn On Attack Dough King Plz", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Turn On Attack Dough King Plz", ShowTime = 5 })
 		end
 
 		SaveSettings("Hop Find Dough King", arg)
@@ -9186,7 +9186,7 @@ do
 
 	BossDarkbeardSection.CreateToggle({ Title = "Summon Darkbeard", Desc = nil, Default = Settings["Summon Darkbeard"] or false }, function(arg)
 		if arg and not Settings["Attack Darkbeard"] then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Turn On Attack Darkbeard Plz", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Turn On Attack Darkbeard Plz", ShowTime = 5 })
 		end
 
 		SaveSettings("Summon Darkbeard", arg)
@@ -9194,7 +9194,7 @@ do
 
 	BossDarkbeardSection.CreateToggle({ Title = "Hop Find Darkbeard", Desc = nil, Default = Settings["Hop Find Darkbeard"] or false }, function(arg)
 		if arg and not Settings["Attack Darkbeard"] then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Turn On Attack Darkbeard Plz", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Turn On Attack Darkbeard Plz", ShowTime = 5 })
 		end
 
 		SaveSettings("Hop Find Darkbeard", arg)
@@ -10257,7 +10257,7 @@ do
 										return
 									end
 
-									lib.CreateNoti({ Title = "Nox Hub", Desc = "Waiting Elite Hunter", ShowTime = 5 })
+									lib.CreateNoti({ Title = "Bgd Hub", Desc = "Waiting Elite Hunter", ShowTime = 5 })
 									wait(5)
 								end
 							end
@@ -11427,7 +11427,7 @@ do
 	AutoQuestDojo = function()
 		if game.PlaceId ~= getgenv().CheckPlaceId and game.PlaceId ~= 7449423635 and game.PlaceId ~= 100117331123089 then
 			lib.CreateNoti({
-				Title = "Nox Hub",
+				Title = "Bgd Hub",
 				Desc = "Auto Quest Dojo Trainer only works in Sea 3!",
 				ShowTime = 5,
 			})
@@ -11506,7 +11506,7 @@ do
 
 			if v_11.Timeout then
 				lib.CreateNoti({
-					Title = "Nox Hub",
+					Title = "Bgd Hub",
 					Desc = "That's enough training for today... Come back tomorrow!",
 					ShowTime = 5,
 				})
@@ -11570,7 +11570,7 @@ do
 			else
 				if str ~= "Black" then
 					lib.CreateNoti({
-						Title = "Nox Hub",
+						Title = "Bgd Hub",
 						Desc = "Belt [" .. str .. "] requires manual training or is not supported.",
 						ShowTime = 5,
 					})
@@ -12360,7 +12360,7 @@ do
 								end
 							end
 						else
-							lib.CreateNoti({ Title = "Nox Hub", Desc = "Waiting Berry spawn", ShowTime = 5 })
+							lib.CreateNoti({ Title = "Bgd Hub", Desc = "Waiting Berry spawn", ShowTime = 5 })
 
 							if Settings["Hop Find Berry"] then
 								HopServer()
@@ -12706,7 +12706,7 @@ do
 						break
 					end
 				else
-					lib.CreateNoti({ Title = "Nox Hub", Desc = "Waiting Boss Captain Elephant", ShowTime = 5 })
+					lib.CreateNoti({ Title = "Bgd Hub", Desc = "Waiting Boss Captain Elephant", ShowTime = 5 })
 					wait(5)
 				end
 			elseif localPlayer:DistanceFromCharacter(Vector3.new(-12441.591, 331.4885, -7676.1973)) < 10 then
@@ -12737,7 +12737,7 @@ do
 							if game:GetService("Workspace"):FindFirstChild(v_13):FindFirstChildOfClass("Tool") then
 								firetouchinterest(localPlayer.Character.HumanoidRootPart, game:GetService("Workspace"):FindFirstChild(v_13):FindFirstChildOfClass("Tool").Handle, 0)
 							else
-								lib.CreateNoti({ Title = "Nox Hub", Desc = "Wating Fruit", ShowTime = 5 })
+								lib.CreateNoti({ Title = "Bgd Hub", Desc = "Wating Fruit", ShowTime = 5 })
 								wait(3)
 							end
 						end
@@ -12821,7 +12821,7 @@ do
 		Default = Settings["Farm Observation [ Hop Server ]"] or false,
 	}, function(arg)
 		if arg and not Settings["Farm Observation"] then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Turn On Farm Observation plz", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Turn On Farm Observation plz", ShowTime = 5 })
 		end
 
 		SaveSettings("Farm Observation [ Hop Server ]", arg)
@@ -13117,7 +13117,7 @@ do
 
 	AutoKillBossSection.CreateToggle({ Title = "Kill All Boss", Desc = nil, Default = Settings["Kill All Boss"] or false }, function(arg)
 		if arg and not Settings["Kill Boss"] then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Turn On Kill Boss plz", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Turn On Kill Boss plz", ShowTime = 5 })
 		end
 
 		SaveSettings("Kill All Boss", arg)
@@ -13715,7 +13715,7 @@ do
 
 	RaidsSection.CreateToggle({ Title = "Hop Sever Raid", Desc = nil, Default = Settings["Hop Sever Raid"] or false }, function(arg)
 		if arg and not Settings["Auto Raid"] then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Turn On Auto Raid Plz", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Turn On Auto Raid Plz", ShowTime = 5 })
 		end
 
 		SaveSettings("Hop Sever Raid", arg)
@@ -15176,7 +15176,7 @@ do
 		getgenv().__BFWarned[arg] = tick()
 
 		pcall(function()
-			lib.CreateNoti({ Title = "Nox Hub", Desc = arg2, ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = arg2, ShowTime = 5 })
 		end)
 	end
 
@@ -15743,7 +15743,7 @@ do
 							getgenv().TweenBoat:Cancel()
 						end
 
-						lib.CreateNoti({ Title = "Nox Hub", Desc = "Mirage Island Spawned", ShowTime = 5 })
+						lib.CreateNoti({ Title = "Bgd Hub", Desc = "Mirage Island Spawned", ShowTime = 5 })
 						ToggleFindMirage:SetStage(false)
 						wait(5)
 					end
@@ -15779,7 +15779,7 @@ do
 	}, function(arg)
 		if arg then
 			lib.CreateNoti({
-				Title = "Nox Hub",
+				Title = "Bgd Hub",
 				Desc = "Turn On after Status Full Moon|( Will Full Moon In >= 0 Minutes )",
 				ShowTime = 5,
 			})
@@ -16340,7 +16340,7 @@ do
 				getgenv().TweenBoatBack:Cancel()
 			end
 
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Frozen Dimension Spawned", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Frozen Dimension Spawned", ShowTime = 5 })
 
 			if getgenv().RespawnLeviathan and Settings["Webhook Find Leviathan"] then
 				getgenv().RespawnLeviathan = false
@@ -16645,7 +16645,7 @@ do
 		Default = Settings["Attack Multi Segments Leviathan"] or false,
 	}, function(arg)
 		if arg and not Settings["Auto Attack Leviathan"] then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Turn On Auto Attack Leviathan, plz", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Turn On Auto Attack Leviathan, plz", ShowTime = 5 })
 		end
 
 		SaveSettings("Attack Multi Segments Leviathan", arg)
@@ -17074,7 +17074,7 @@ do
 					toTarget(v_19.Harpoon.Seat.CFrame)
 				end
 			else
-				lib.CreateNoti({ Title = "Nox Hub", Desc = "Successfully Fire Shoot Heart Leviathan", ShowTime = 5 })
+				lib.CreateNoti({ Title = "Bgd Hub", Desc = "Successfully Fire Shoot Heart Leviathan", ShowTime = 5 })
 				wait(5)
 			end
 		end
@@ -17803,13 +17803,13 @@ do
 
 	AutoUpgradeRaceDraco = function()
 		if game.Players.LocalPlayer.Data.Race.Value ~= "Draco" then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Change Race Draco plz", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Change Race Draco plz", ShowTime = 5 })
 			wait(5)
 			return
 		end
 
 		if DetectItemPlr("Primordial Reign") then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Done V3 Draco", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Done V3 Draco", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -18117,7 +18117,7 @@ ToggleAutoTrialDraco = RaceDracoSection.CreateToggle({ Title = "Auto Trial Draco
 						end
 					else
 						if getgenv().DoneTrialDraco then
-							lib.CreateNoti({ Title = "Nox Hub", Desc = "Done Trial", ShowTime = 5 })
+							lib.CreateNoti({ Title = "Bgd Hub", Desc = "Done Trial", ShowTime = 5 })
 							getgenv().DoneTrialDraco = false
 							ToggleAutoTrialDraco:SetStage(false)
 							return
@@ -18138,7 +18138,7 @@ ToggleAutoTrialDraco = RaceDracoSection.CreateToggle({ Title = "Auto Trial Draco
 								end
 							end
 						else
-							lib.CreateNoti({ Title = "Nox Hub", Desc = "Not have Prehistoric Island", ShowTime = 5 })
+							lib.CreateNoti({ Title = "Bgd Hub", Desc = "Not have Prehistoric Island", ShowTime = 5 })
 							wait(5)
 						end
 					end
@@ -19376,7 +19376,7 @@ do
 		local v_11 = CheckRace()
 
 		if v_11 == " V3" then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Done V3", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Done V3", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -19388,7 +19388,7 @@ do
 
 		if v_11 == " V1" then
 			if localPlayer.Data.Beli.Value < 500000 then
-				lib.CreateNoti({ Title = "Nox Hub", Desc = "Beli >= 500k", ShowTime = 5 })
+				lib.CreateNoti({ Title = "Bgd Hub", Desc = "Beli >= 500k", ShowTime = 5 })
 				wait(5)
 				return
 			end
@@ -19502,7 +19502,7 @@ do
 			end
 
 			if response == -1 then
-				lib.CreateNoti({ Title = "Nox Hub", Desc = "Beli >= 2m", ShowTime = 5 })
+				lib.CreateNoti({ Title = "Bgd Hub", Desc = "Beli >= 2m", ShowTime = 5 })
 				wait(5)
 				return
 			end
@@ -19543,7 +19543,7 @@ do
 						end
 					end
 				else
-					lib.CreateNoti({ Title = "Nox Hub", Desc = "Waiting Boss Spawn", ShowTime = 5 })
+					lib.CreateNoti({ Title = "Bgd Hub", Desc = "Waiting Boss Spawn", ShowTime = 5 })
 					wait(5)
 				end
 			elseif str == "Mink V2" then
@@ -19736,7 +19736,7 @@ do
 			if ToggleAutoGetCyborg and ToggleAutoGetCyborg.SetStage then
 				ToggleAutoGetCyborg:SetStage(true)
 			else
-				lib.CreateNoti({ Title = "Nox Hub", Desc = "Turn On Auto Get Cyborg plz", ShowTime = 5 })
+				lib.CreateNoti({ Title = "Bgd Hub", Desc = "Turn On Auto Get Cyborg plz", ShowTime = 5 })
 			end
 		end
 	end)
@@ -19757,7 +19757,7 @@ do
 		end)
 
 		if response == 2 then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "You already have Cyborg Race! Plz Turn Off", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "You already have Cyborg Race! Plz Turn Off", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -19988,7 +19988,7 @@ do
 					wait(2)
 				else
 					lib.CreateNoti({
-						Title = "Nox Hub",
+						Title = "Bgd Hub",
 						Desc = "Not enough 1000 Fragments to buy Microchip!",
 						ShowTime = 5,
 					})
@@ -20045,7 +20045,7 @@ do
 		end
 
 		if game:GetService("Players").LocalPlayer.Data.Race.Value == "Ghoul" or game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Ectoplasm", "BuyCheck", 4, true) == 2 or game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Ectoplasm", "Change", 4, true) == 1 then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Plz Turn Off", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Plz Turn Off", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -20171,7 +20171,7 @@ do
 					SpecialHop("Cursed Captain")
 				end
 
-				lib.CreateNoti({ Title = "Nox Hub", Desc = "Wating Boss Spawn", ShowTime = 5 })
+				lib.CreateNoti({ Title = "Bgd Hub", Desc = "Wating Boss Spawn", ShowTime = 5 })
 				wait(5)
 			end
 		end
@@ -20375,7 +20375,7 @@ do
 
 	PullLeverV4 = function()
 		if not CheckItemInventory("Valkyrie Helm") or not CheckItemInventory("Mirror Fractal") then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Not Valkyrie Helm or not Mirror Fractal", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Not Valkyrie Helm or not Mirror Fractal", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -20444,7 +20444,7 @@ do
 					fireproximityprompt(v_11.Lever.Prompt.ProximityPrompt, 1)
 				end
 			else
-				lib.CreateNoti({ Title = "Nox Hub", Desc = "Done Pull Lever", ShowTime = 5 })
+				lib.CreateNoti({ Title = "Bgd Hub", Desc = "Done Pull Lever", ShowTime = 5 })
 				wait(5)
 			end
 		end
@@ -21427,7 +21427,7 @@ do
 
 	GetRainBowHaki = function()
 		if game.ReplicatedStorage.Remotes.CommF_:InvokeServer("HornedMan") == 1 then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Done Get Rainbow Haki", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Done Get Rainbow Haki", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -21467,7 +21467,7 @@ do
 					break
 				end
 			else
-				lib.CreateNoti({ Title = "Nox Hub", Desc = "Waiting Boss Spawn", ShowTime = 5 })
+				lib.CreateNoti({ Title = "Bgd Hub", Desc = "Waiting Boss Spawn", ShowTime = 5 })
 				wait(5)
 			end
 		end
@@ -21565,7 +21565,7 @@ do
 				CommF:InvokeServer("gravestoneEvent", 2, true)
 				task.wait(1)
 			else
-				lib.CreateNoti({ Title = "Nox Hub", Desc = "Hop Full Moon", ShowTime = 5 })
+				lib.CreateNoti({ Title = "Bgd Hub", Desc = "Hop Full Moon", ShowTime = 5 })
 				SpecialHop("FullMoon")
 			end
 		else
@@ -21744,13 +21744,13 @@ do
 
 	AutoSoulGuitar = function()
 		if game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("soulGuitarBuy", true) == "[You already own this item.]" then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "[You already own this item.]", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "[You already own this item.]", ShowTime = 5 })
 			task.wait(5)
 			return
 		end
 
 		if localPlayer.Data.Fragments.Value < 5000 then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Frag >= 5k", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Frag >= 5k", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -22018,7 +22018,7 @@ do
 			else
 				if (Settings["Select Method Hop CDK1"] or {})["Hop Raid Castle [ Delay 20s Hop Because check Raids Castle ]"] then
 					lib.CreateNoti({
-						Title = "Nox Hub",
+						Title = "Bgd Hub",
 						Desc = "Waiting 20s for check raid castle if dont have will Server",
 						ShowTime = 5,
 					})
@@ -22041,7 +22041,7 @@ do
 						SpecialHop("Raid Castle")
 					end
 				else
-					lib.CreateNoti({ Title = "Nox Hub", Desc = "Waint Raid Castle", ShowTime = 5 })
+					lib.CreateNoti({ Title = "Bgd Hub", Desc = "Waint Raid Castle", ShowTime = 5 })
 				end
 
 				wait(5)
@@ -22165,10 +22165,10 @@ do
 			TweenManager.CancelCurrent()
 		else
 			if Settings["Select Method Hop CDK1"] and Settings["Select Method Hop CDK1"]["Find Cake Queen"] then
-				lib.CreateNoti({ Title = "Nox Hub", Desc = "Hop Server Find Cake Queen\"", ShowTime = 5 })
+				lib.CreateNoti({ Title = "Bgd Hub", Desc = "Hop Server Find Cake Queen\"", ShowTime = 5 })
 				HopServer()
 			else
-				lib.CreateNoti({ Title = "Nox Hub", Desc = "Wating Cake Queen\"", ShowTime = 5 })
+				lib.CreateNoti({ Title = "Bgd Hub", Desc = "Wating Cake Queen\"", ShowTime = 5 })
 			end
 
 			wait(5)
@@ -22476,14 +22476,14 @@ do
 
 	GetCDK = function()
 		if not CheckItemInventory("Tushita") or not CheckItemInventory("Yama") then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Get Tushita and Yama", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Get Tushita and Yama", ShowTime = 5 })
 			wait(5)
 			return
 		end
 
 		if CheckItemInventory("Tushita") and CheckItemInventory("Yama") then
 			if not CheckMasterSword("Yama", 350) or not CheckMasterSword("Tushita", 350) then
-				lib.CreateNoti({ Title = "Nox Hub", Desc = "Mastery >= 350", ShowTime = 5 })
+				lib.CreateNoti({ Title = "Bgd Hub", Desc = "Mastery >= 350", ShowTime = 5 })
 				wait(5)
 				return
 			end
@@ -22825,7 +22825,7 @@ do
 					end
 				end
 			else
-				lib.CreateNoti({ Title = "Nox Hub", Desc = "Rip Indra Dont Spawn", ShowTime = 5 })
+				lib.CreateNoti({ Title = "Bgd Hub", Desc = "Rip Indra Dont Spawn", ShowTime = 5 })
 				wait(5)
 			end
 		end
@@ -23121,7 +23121,7 @@ do
 
 	autoCraftSharkAnchor = function()
 		if CheckItemInventory("Shark Anchor") then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Done Shark Anchor", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Done Shark Anchor", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -23157,7 +23157,7 @@ do
 
 	AutoYorumini = function()
 		if CheckItemInventory("Dark Dagger") then
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "u haved Yoru Mini", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "u haved Yoru Mini", ShowTime = 5 })
 			return
 		end
 		local v_11 = CheckNameBoss("rip_indra True Form")
@@ -23681,7 +23681,7 @@ Summon And Kill Rip Indra]],
 
 			if not v_14 then
 				lib.CreateNoti({
-					Title = "Nox Hub",
+					Title = "Bgd Hub",
 					Desc = "Not Support Material " .. tostring(v_13) .. " Sorry",
 					ShowTime = 5,
 				})
@@ -24131,7 +24131,7 @@ Summon And Kill Rip Indra]],
 				wait(2)
 			end
 		else
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Done Craft Volcanic Magnet", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Done Craft Volcanic Magnet", ShowTime = 5 })
 			ToggleAutoCraftingVolcanicMagnet:SetStage(false)
 			SaveSettings("Auto Crafting Volcanic Magnet", false)
 			getgenv().LastToggleCancelTime = tick()
@@ -24267,7 +24267,7 @@ Summon And Kill Rip Indra]],
 				getgenv().TweenBoat:Cancel()
 			end
 
-			lib.CreateNoti({ Title = "Nox Hub", Desc = "Prehistoric Island Spawned", ShowTime = 5 })
+			lib.CreateNoti({ Title = "Bgd Hub", Desc = "Prehistoric Island Spawned", ShowTime = 5 })
 			ToggleAutoFindPrehistoricIsland:SetStage(false)
 			wait(5)
 		end
@@ -26602,7 +26602,7 @@ tbl.CreateButton({ Title = "Copy Config" }, function()
 	local v_13 = fn7
 	local data = HttpService:JSONDecode(readfile(FolderName .. "/" .. SaveFileName))
 	v_12(v_13(data))
-	lib.CreateNoti({ Title = "Nox Hub", Desc = "Successfully Copy Config", ShowTime = 5 })
+	lib.CreateNoti({ Title = "Bgd Hub", Desc = "Successfully Copy Config", ShowTime = 5 })
 end)
 
 tbl.CreateBind({ Title = "Toggle GUI", Key = Enum.KeyCode.RightControl }, function()
@@ -26864,7 +26864,7 @@ if not getgenv().BananaCatMainLoop then
 						if v_14 then
 							SpecialHop(v_14)
 						else
-							lib.CreateNoti({ Title = "Nox Hub", Desc = "Full Sword Legendary", ShowTime = 5 })
+							lib.CreateNoti({ Title = "Bgd Hub", Desc = "Full Sword Legendary", ShowTime = 5 })
 						end
 					end
 				end
