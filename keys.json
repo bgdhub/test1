@@ -1,0 +1,19 @@
+{
+  "disabled": false,
+  "message": "",
+  "keys": {
+    "NOX-DEMO-1111-AAAA": {
+      "plan": "Monthly",
+      "issued": "2026-12-19 00:00",
+      "expires": "2027-01-18 23:59",
+      "note": "demo - het han 18/01/2027",
+      "hwid": ""
+    },
+    "NOX-DEMO-2222-BBBB": {
+      "plan": "Lifetime",
+      "expires": 0,
+      "note": "demo - vinh vien"
+    },
+    "NOX-DEMO-3333-CCCC": "2027-03-01"
+  }
+}
